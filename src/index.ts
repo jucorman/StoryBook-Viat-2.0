@@ -40,3 +40,6 @@ export { Modal, type ModalProps, type ModalTipo, type ModalTamano } from './comp
 export { MenuLateral, RailItem, itemsMenuVIAT, type MenuLateralProps, type RailItemProps, type ItemMenu } from './components/MenuLateral/MenuLateral';
 export { Topbar, type TopbarProps } from './components/Topbar/Topbar';
 export { ChipNivel, type ChipNivelProps, type SectorOpcion } from './components/Topbar/ChipNivel';
+export { Perfil, AvatarPerfil, MenuDePerfil, itemsGestionPorPerfil, escalaTexto, type PerfilProps, type AvatarPerfilProps, type MenuDePerfilProps, type PerfilUsuario, type TamanoTexto, type ItemGestion } from './components/Perfil/Perfil';
+export { PanelEquipos, fasePorDefecto, type PanelEquiposProps, type EquipoPanel, type FasePanel } from './components/PanelEquipos/PanelEquipos';
+export { GrupoDeEquipos, type GrupoDeEquiposProps } from './components/PanelEquipos/GrupoDeEquipos';

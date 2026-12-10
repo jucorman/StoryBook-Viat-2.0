@@ -13,12 +13,13 @@
 .modal {
   display: flex;
   flex-direction: column;
-  width: 100%;
+  max-width: 100%;
   max-height: 80vh;
+  box-sizing: border-box;
   background: var(--color-background-surface);
-  border: 1px solid var(--color-border-default);
+  /* Borde interior, como en Figma: no suma alto (S Formulario = 282px). */
   border-radius: var(--radius-lg);
-  box-shadow: var(--elevation-popover);
+  box-shadow: inset 0 0 0 1px var(--color-border-default), var(--elevation-popover);
   color: var(--color-text-primary);
   overflow: hidden;
 }
@@ -29,9 +30,9 @@
 
 .modal:focus { outline: none; }
 
-.tamanoS { max-width: 400px; }
-.tamanoM { max-width: 560px; }
-.tamanoL { max-width: 720px; }
+.tamanoS { width: 400px; }
+.tamanoM { width: 560px; }
+.tamanoL { width: 720px; }
 
 /* Encabezado: 16/12/16/24, borde inferior */
 .encabezado {
@@ -47,8 +48,8 @@
   flex-shrink: 0;
   display: grid;
   place-items: center;
-  width: 36px;
-  height: 36px;
+  width: 48px;
+  height: 48px;
   border-radius: var(--radius-full);
   background: var(--color-event-restriction-bg);
   color: var(--color-icon-default);
@@ -57,12 +58,6 @@
 .iconoDestructiva {
   background: var(--button-tertiary-bg-selected);
   color: var(--color-text-danger);
-}
-
-.tamanoM .icono,
-.tamanoL .icono {
-  width: 48px;
-  height: 48px;
 }
 
 .textos {
@@ -87,12 +82,12 @@
 .subtitulo {
   margin: 0;
   color: var(--color-text-secundary);
-  font: var(--typography-weight-regular) var(--typography-size-2xs) / var(--typography-line-height-relaxed) var(--typography-family-body);
+  font: var(--typography-weight-regular) var(--typography-size-xs) / var(--typography-line-height-relaxed) var(--typography-family-body);
 }
 
 .tamanoM .subtitulo,
 .tamanoL .subtitulo {
-  font-size: var(--typography-size-xs);
+  font: var(--typography-weight-regular) var(--typography-size-sm) / var(--typography-line-height-loose) var(--typography-family-body);
 }
 
 .cerrar { flex-shrink: 0; }
@@ -108,8 +103,14 @@
   padding: var(--spacing-lg) var(--spacing-xl);
 }
 
+.contenido {
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-lg);
+}
+
 .mensaje {
-  font: var(--typography-weight-regular) var(--typography-size-xs) / var(--typography-line-height-relaxed) var(--typography-family-body);
+  font: var(--typography-weight-regular) var(--typography-size-sm) / var(--typography-line-height-loose) var(--typography-family-body);
 }
 
 /* Pie: 12/24, gap 8, alineado a la derecha, borde superior */

@@ -1,0 +1,272 @@
+/* Figma · Panel Equipos (917:1274): 320px, padding 16, gap 12 */
+.panel {
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-md);
+  width: 320px;
+  height: 100%;
+  padding: var(--spacing-lg);
+  overflow-y: auto;
+  background: var(--color-card-bg-white);
+  border-right: 1px solid var(--color-border-default);
+  box-sizing: border-box;
+  color: var(--color-text-primary);
+}
+
+.encabezado {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+}
+
+.titulos {
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-xs);
+  min-width: 0;
+}
+
+.titulo {
+  margin: 0;
+  font: var(--typography-weight-bold) var(--typography-size-md) / var(--typography-line-height-relaxed) var(--typography-family-heading);
+}
+
+.subtitulo {
+  margin: 0;
+  color: var(--color-text-secundary);
+  font: var(--typography-weight-regular) var(--typography-size-2xs) / var(--typography-line-height-snug) var(--typography-family-body);
+}
+
+/* --- Grupo (Figma · Grupo de equipos 1721:6902): radio 6, padding 4/8, franja de 3px --- */
+.grupo {
+  --_franja: var(--color-marker-pending);
+  --_fondo: var(--color-background-surface);
+  --_conteo: var(--color-etiquetas-text-neutral);
+
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-xs);
+  padding: var(--spacing-xs) var(--spacing-sm);
+  border-radius: 6px;
+  background: var(--_fondo);
+  box-shadow: inset 3px 0 0 var(--_franja);
+}
+
+.grupo-fuera-de-servicio {
+  --_franja: var(--color-marker-danger);
+  --_fondo: var(--color-input-bg-danger);
+  --_conteo: var(--color-etiquetas-text-danger);
+}
+
+.grupo-operativo {
+  --_franja: var(--color-marker-success);
+  --_fondo: var(--color-input-bg-success);
+  --_conteo: var(--color-etiquetas-text-success);
+}
+
+.grupo-estacionado {
+  --_franja: var(--color-marker-parked);
+  --_fondo: var(--color-input-bg-warning);
+  --_conteo: var(--color-etiquetas-text-parked);
+}
+
+.grupoTitulo {
+  margin: 0;
+  font: inherit;
+}
+
+.grupoEncabezado {
+  display: flex;
+  align-items: center;
+  gap: var(--spacing-sm);
+  width: 100%;
+  padding: var(--spacing-xs) 0;
+  border: 0;
+  border-radius: var(--radius-sm);
+  background: transparent;
+  color: var(--color-text-primary);
+  text-align: left;
+  cursor: pointer;
+}
+
+.grupoEncabezado:focus-visible {
+  outline: 2px solid var(--color-focus-ring);
+  outline-offset: 2px;
+}
+
+.chevron {
+  flex-shrink: 0;
+  color: var(--color-icon-default);
+}
+
+.grupoNombre {
+  flex: 1;
+  min-width: 0;
+  font: var(--typography-weight-medium) var(--typography-size-sm) / var(--typography-line-height-loose) var(--typography-family-body);
+}
+
+.conteo {
+  color: var(--_conteo);
+  font: var(--typography-weight-medium) var(--typography-size-xs) / var(--typography-line-height-normal) var(--typography-family-mono);
+}
+
+.grupoContenido[hidden] { display: none; }
+
+.filas {
+  display: flex;
+  flex-direction: column;
+}
+
+/* --- Sin posicionar abierto (Figma · Grupo · Sin posicionar 1617:2753) --- */
+.sinPosicionar {
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-sm);
+}
+
+.instruccion {
+  margin: 0;
+  color: var(--color-text-secundary);
+  font: var(--typography-weight-regular) var(--typography-size-2xs) / var(--typography-line-height-snug) var(--typography-family-body);
+}
+
+.buscar {
+  position: relative;
+  display: flex;
+  align-items: center;
+}
+
+.buscar input {
+  width: 100%;
+  height: 40px;
+  padding: 0 40px 0 var(--spacing-md);
+  border: 1px solid var(--color-border-default);
+  border-radius: var(--radius-md);
+  background: var(--color-background-surface);
+  color: var(--color-text-primary);
+  font: var(--typography-weight-regular) var(--typography-size-xs) / var(--typography-line-height-relaxed) var(--typography-family-body);
+  box-sizing: border-box;
+  appearance: none;
+}
+
+.buscar input::-webkit-search-cancel-button { display: none; }
+.buscar input::placeholder { color: var(--color-text-secundary); }
+
+.buscar input:focus-visible {
+  outline: none;
+  border-color: var(--color-focus-ring);
+  box-shadow: inset 0 0 0 1px var(--color-focus-ring);
+}
+
+.lupa,
+.limpiar {
+  position: absolute;
+  right: var(--spacing-md);
+  color: var(--color-icon-default);
+}
+
+.lupa { pointer-events: none; }
+
+.limpiar {
+  display: grid;
+  place-items: center;
+  width: 24px;
+  height: 24px;
+  right: 8px;
+  padding: 0;
+  border: 0;
+  border-radius: var(--radius-sm);
+  background: transparent;
+  cursor: pointer;
+}
+
+.limpiar:hover { background: var(--button-tertiary-bg-hover); }
+
+/* Zona punteada que recibe/entrega las filas arrastrables */
+.zona {
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-xs);
+  padding: 6px;
+  border: 1px dashed var(--color-icon-disabled);
+  border-radius: var(--radius-md);
+}
+
+.vacio {
+  margin: 0;
+  padding: var(--spacing-md) var(--spacing-sm);
+  color: var(--color-text-secundary);
+  font: var(--typography-weight-regular) var(--typography-size-2xs) / var(--typography-line-height-snug) var(--typography-family-body);
+  text-align: center;
+}
+
+.verMas {
+  align-self: flex-end;
+  display: inline-flex;
+  align-items: center;
+  gap: var(--spacing-xs);
+  padding: 6px 0;
+  border: 0;
+  background: transparent;
+  color: var(--color-icon-link);
+  font: var(--typography-weight-medium) var(--typography-size-xs) / var(--typography-line-height-relaxed) var(--typography-family-body);
+  text-decoration: underline;
+  cursor: pointer;
+}
+
+.verMas:focus-visible {
+  outline: 2px solid var(--color-focus-ring);
+  outline-offset: 2px;
+  border-radius: var(--radius-sm);
+}
+
+/* --- Cargando (Figma · Panel Equipos · Cargando 1842:5730) --- */
+.esqueleto {
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-md);
+}
+
+.esqueletoGrupo {
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-sm);
+  padding: var(--spacing-xs) var(--spacing-sm);
+  box-shadow: inset 3px 0 0 var(--color-border-default);
+  border-radius: 6px;
+}
+
+.esqueletoFila {
+  display: flex;
+  align-items: center;
+  gap: var(--spacing-sm);
+  min-height: 24px;
+}
+
+.hueso {
+  display: block;
+  height: 10px;
+  border-radius: 4px;
+  background: var(--color-border-default);
+  animation: pulso 1.4s ease-in-out infinite;
+}
+
+.huesoPunto {
+  width: 10px;
+  height: 10px;
+  border-radius: var(--radius-full);
+}
+
+.huesoSub {
+  width: 120px;
+  height: 8px;
+  margin-top: 6px;
+}
+
+@keyframes pulso {
+  50% { opacity: 0.45; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .hueso { animation: none; }
+}

@@ -2,6 +2,7 @@ import type { ReactNode } from 'react';
 import logo from '../../assets/marca/logo-codelco.svg';
 import { Buscador, type BuscadorProps } from '../Buscador/Buscador';
 import { ChipNivel, type ChipNivelProps } from './ChipNivel';
+import { Perfil, type PerfilProps } from '../Perfil/Perfil';
 import styles from './Topbar.module.css';
 
 export interface TopbarProps {
@@ -17,8 +18,10 @@ export interface TopbarProps {
   iniciales: string;
   /** Nombre completo del usuario (nombre accesible del avatar). */
   usuario: string;
-  /** Abre el menú de perfil. */
+  /** Abre el menú de perfil (si no se usa `perfil`). */
   onPerfil?: () => void;
+  /** Avatar con Menú de perfil. Si se entrega, reemplaza al avatar simple. */
+  perfil?: PerfilProps;
   /** Contenido extra a la derecha, antes de la hora. */
   acciones?: ReactNode;
   className?: string;
@@ -37,6 +40,7 @@ export function Topbar({
   iniciales,
   usuario,
   onPerfil,
+  perfil,
   acciones,
   className,
 }: TopbarProps) {
@@ -63,9 +67,13 @@ export function Topbar({
             Actualizado <time>{actualizado}</time>
           </span>
         )}
+        {perfil ? (
+          <Perfil {...perfil} />
+        ) : (
         <button type="button" className={styles.avatar} onClick={onPerfil} aria-label={`Perfil de ${usuario}`} title={usuario}>
           {iniciales}
         </button>
+        )}
       </div>
     </header>
   );

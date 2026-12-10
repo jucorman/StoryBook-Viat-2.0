@@ -172,7 +172,7 @@ export function Modal({
 
       <div className={styles.cuerpo} data-modal-cuerpo>
         {error && <Aviso tipo="error">{error}</Aviso>}
-        <div id={cuerpoId} className={tipo === 'formulario' ? undefined : styles.mensaje}>
+        <div id={cuerpoId} className={tipo === 'formulario' ? styles.contenido : styles.mensaje}>
           {children}
         </div>
       </div>

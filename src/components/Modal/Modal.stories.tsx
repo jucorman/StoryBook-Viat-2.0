@@ -158,7 +158,7 @@ export const Matriz: Story = {
             <div key={tipo} style={{ width: tamano === 'S' ? 400 : tamano === 'M' ? 560 : 720 }}>
               <Modal {...args} tipo={tipo} tamano={tamano} titulo="Título del modal" subtitulo="Contexto: equipo · calle · resultado">
                 {tipo === 'formulario' ? (
-                  <div style={{ padding: 16, border: '1px dashed var(--color-icon-subtle)', borderRadius: 8, background: 'var(--color-background-canvas)', textAlign: 'center' }} className="t-caption-regular">
+                  <div style={{ minHeight: 96, boxSizing: 'border-box', display: 'grid', placeItems: 'center', padding: 16, border: '1px dashed var(--color-icon-subtle)', borderRadius: 8, background: 'var(--color-background-canvas)', textAlign: 'center' }} className="t-caption-regular">
                     Contenido del modal · formulario, confirmación o tabla
                   </div>
                 ) : (
