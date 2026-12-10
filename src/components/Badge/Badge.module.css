@@ -1,0 +1,54 @@
+/* Figma · Badge (25:48) */
+.badge {
+  --_bg: var(--color-etiquetas-bg-neutral);
+  --_fg: var(--color-etiquetas-text-neutral);
+  --_dot: var(--color-marker-pending);
+
+  display: inline-flex;
+  align-items: center;
+  gap: var(--spacing-xs);
+  padding: var(--spacing-xs) var(--spacing-sm);
+  border-radius: var(--radius-full);
+  background: var(--_bg);
+  color: var(--_fg);
+  font-family: var(--typography-family-body);
+  font-weight: var(--typography-weight-medium);
+  font-size: var(--typography-size-2xs);
+  line-height: var(--typography-line-height-snug);
+  letter-spacing: 0.2px;
+  white-space: nowrap;
+}
+
+.dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--_dot);
+  flex-shrink: 0;
+}
+
+.operativo {
+  --_bg: var(--color-etiquetas-bg-success);
+  --_fg: var(--color-etiquetas-text-success);
+  --_dot: var(--color-etiquetas-text-success);
+}
+
+.estacionado {
+  --_bg: var(--color-etiquetas-bg-warning);
+  --_fg: var(--color-etiquetas-text-warning);
+  --_dot: var(--color-etiquetas-text-warning);
+}
+
+.fuera-de-servicio {
+  --_bg: var(--color-etiquetas-bg-danger);
+  --_fg: var(--color-etiquetas-text-danger);
+  --_dot: var(--color-etiquetas-text-danger);
+}
+
+.sin-posicionar {
+  --_dot: var(--color-icon-disabled);
+}
+
+.pendiente {
+  --_dot: var(--color-marker-pending);
+}

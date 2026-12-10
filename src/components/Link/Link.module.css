@@ -1,0 +1,36 @@
+/* Figma · Enlace (1395:38) */
+.link {
+  display: inline-flex;
+  align-items: flex-start;
+  padding: 2px var(--spacing-xs);
+  border: 2px solid transparent;
+  margin: -2px;
+  border-radius: 4px;
+  background: transparent;
+  color: var(--color-text-primary);
+  font-family: var(--typography-family-body);
+  font-weight: var(--typography-weight-medium);
+  font-size: var(--typography-size-xs);
+  line-height: var(--typography-line-height-relaxed);
+  text-decoration: underline;
+  text-underline-offset: 2px;
+  cursor: pointer;
+  transition: background-color var(--motion-duration-fast) var(--motion-easing-standard);
+}
+
+.link:hover,
+.link[data-state='hover'] {
+  background: var(--color-card-bg-hover);
+}
+
+.link:focus-visible,
+.link[data-state='focus'] {
+  outline: none;
+  border-color: var(--color-focus-ring);
+}
+
+.link:disabled {
+  color: var(--color-text-secundary);
+  cursor: not-allowed;
+  background: transparent;
+}

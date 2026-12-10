@@ -1,0 +1,105 @@
+/* Figma · Checkbox (101:8) y Checkbox Field (673:34) */
+.root {
+  display: inline-flex;
+  align-items: center;
+}
+
+.field {
+  gap: var(--spacing-sm);
+  min-height: 32px;
+  padding: var(--spacing-xs) var(--spacing-sm) var(--spacing-xs) var(--spacing-xs);
+  border-radius: var(--radius-sm);
+  cursor: pointer;
+  transition: background-color var(--motion-duration-fast) var(--motion-easing-standard);
+}
+
+.field:not(.disabled):hover,
+.field:has(.input[data-state='hover']) {
+  background: var(--button-tertiary-bg-hover);
+}
+
+.label {
+  color: var(--color-text-primary);
+  font-family: var(--typography-family-body);
+  font-weight: var(--typography-weight-regular);
+  font-size: var(--typography-size-xs);
+  line-height: var(--typography-line-height-relaxed);
+}
+
+.disabled {
+  cursor: not-allowed;
+}
+.disabled .label {
+  color: var(--color-text-secundary);
+}
+
+.boxWrap {
+  position: relative;
+  display: inline-flex;
+  width: 20px;
+  height: 20px;
+  flex-shrink: 0;
+}
+
+/* El input nativo cubre la caja: conserva teclado, foco y lectores de pantalla */
+.input {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  margin: 0;
+  opacity: 0;
+  cursor: inherit;
+}
+
+.box {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 20px;
+  height: 20px;
+  border: 1.5px solid var(--color-border-default);
+  border-radius: 5px;
+  background: var(--color-background-surface);
+  color: var(--neutral-0);
+  pointer-events: none;
+  transition:
+    background-color var(--motion-duration-fast) var(--motion-easing-standard),
+    border-color var(--motion-duration-fast) var(--motion-easing-standard);
+}
+
+.check {
+  opacity: 0;
+}
+
+/* Hover */
+.root:hover .input:not(:disabled, :checked) + .box,
+.input[data-state='hover'] + .box {
+  border-color: var(--color-text-secundary);
+}
+
+/* Checked */
+.input:checked + .box {
+  border-color: var(--color-accent-orange);
+  background: var(--color-accent-orange);
+}
+.input:checked + .box .check {
+  opacity: 1;
+}
+
+/* Focus */
+.input:focus-visible + .box,
+.input[data-state='focus'] + .box {
+  border-color: var(--color-focus-ring);
+  box-shadow: 0 0 0 1px var(--color-focus-ring);
+}
+
+/* Error */
+.invalid .input:not(:checked) + .box {
+  border-color: var(--color-etiquetas-text-danger);
+}
+
+/* Disabled */
+.input:disabled + .box {
+  opacity: 0.5;
+}

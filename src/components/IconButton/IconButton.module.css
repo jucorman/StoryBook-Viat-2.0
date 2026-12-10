@@ -1,0 +1,31 @@
+/* Figma · Icon Button (78:17) */
+.iconButton {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 36px;
+  height: 36px;
+  padding: 0;
+  border: 1.5px solid transparent;
+  border-radius: var(--radius-md);
+  background: transparent;
+  color: var(--color-text-secundary);
+  cursor: pointer;
+  transition: background-color var(--motion-duration-fast) var(--motion-easing-standard);
+}
+
+.iconButton:not(:disabled):hover,
+.iconButton[data-state='hover'] {
+  background: var(--color-border-default);
+}
+
+.iconButton:focus-visible,
+.iconButton[data-state='focus'] {
+  outline: none;
+  border-color: var(--color-focus-ring);
+}
+
+.iconButton:disabled {
+  color: var(--color-icon-disabled);
+  cursor: not-allowed;
+}

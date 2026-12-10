@@ -1,0 +1,122 @@
+/* Figma · Control de capas (2158:14148) */
+.control {
+  display: inline-flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: var(--spacing-sm);
+}
+
+.panel {
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-xs);
+  width: 264px;
+  padding: var(--spacing-md) var(--spacing-lg);
+  border: 1px solid var(--color-border-default);
+  border-radius: var(--radius-lg);
+  background: var(--color-background-surface);
+  box-shadow: var(--elevation-popover);
+}
+
+.encabezado {
+  display: flex;
+  align-items: center;
+  gap: var(--spacing-sm);
+  padding-bottom: var(--spacing-xs);
+}
+
+.titulo {
+  flex: 1;
+  margin: 0;
+  color: var(--color-text-primary);
+  font-family: var(--typography-family-body);
+  font-weight: var(--typography-weight-medium);
+  font-size: var(--typography-size-sm);
+  line-height: var(--typography-line-height-loose);
+}
+
+.cerrar {
+  width: 28px;
+  height: 28px;
+  margin: -6px -8px -6px 0;
+  color: var(--color-icon-default);
+}
+
+.grupo {
+  display: flex;
+  flex-direction: column;
+  padding-top: var(--spacing-sm);
+}
+
+.capa {
+  display: flex;
+  align-items: center;
+  gap: var(--spacing-md);
+  padding: var(--spacing-sm) 0;
+  color: var(--color-text-primary);
+  font-family: var(--typography-family-body);
+  font-size: var(--typography-size-xs);
+  line-height: var(--typography-line-height-relaxed);
+  cursor: pointer;
+}
+
+.capa > span {
+  flex: 1;
+}
+
+.pie {
+  padding-top: var(--spacing-sm);
+}
+
+/* Botón «Capas»: abierto = borde 2px color/border/active */
+.boton {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--spacing-sm);
+  padding: 7px 13px 7px 11px;
+  border: 1px solid var(--color-border-default);
+  border-radius: var(--radius-md);
+  background: var(--color-background-surface);
+  box-shadow: var(--elevation-card);
+  color: var(--color-text-primary);
+  font-family: var(--typography-family-body);
+  font-weight: var(--typography-weight-medium);
+  font-size: var(--typography-size-xs);
+  line-height: var(--typography-line-height-relaxed);
+  cursor: pointer;
+}
+
+.boton:hover {
+  background: var(--button-tertiary-bg-hover);
+}
+
+.boton[aria-expanded='true'] {
+  padding: 6px 12px 6px 10px;
+  border: 2px solid var(--color-border-active);
+}
+
+.boton:focus-visible {
+  outline: 2px solid var(--color-focus-ring);
+  outline-offset: 2px;
+}
+
+.zoom {
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  border: 1px solid var(--color-border-default);
+  border-radius: var(--radius-md);
+  background: var(--color-background-surface);
+  box-shadow: var(--elevation-card);
+}
+
+.zoomBtn {
+  width: 40px;
+  height: 40px;
+  border-radius: 0;
+}
+
+.zoomDivisor {
+  height: 1px;
+  background: var(--color-border-default);
+}

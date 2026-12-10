@@ -1,0 +1,194 @@
+/* Figma · Buscador (795:210) */
+.buscador {
+  position: relative;
+  width: 100%;
+}
+
+/* Text Input_buscador (75:11) */
+.box {
+  display: flex;
+  align-items: center;
+  gap: var(--spacing-sm);
+  height: 40px;
+  padding: 0 var(--spacing-sm) 0 var(--spacing-md);
+}
+
+.box:focus-within {
+  border-color: var(--color-focus-ring);
+  box-shadow: inset 0 0 0 0.5px var(--color-focus-ring);
+}
+
+/* State=Activo: foco con texto ingresado → borde 1.5px color/border/active */
+.box[data-activo] {
+  border-color: var(--color-border-active);
+  box-shadow: inset 0 0 0 0.5px var(--color-border-active);
+}
+
+.input {
+  flex: 1;
+  min-width: 0;
+  height: 100%;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: inherit;
+  font: inherit;
+  text-overflow: ellipsis;
+  outline: none;
+}
+
+.input::placeholder {
+  color: var(--color-text-secundary);
+  opacity: 1;
+}
+
+.searchIcon {
+  flex-shrink: 0;
+  color: var(--color-icon-subtle);
+}
+
+.clear {
+  display: inline-flex;
+  padding: 2px;
+  border: 0;
+  border-radius: var(--radius-sm);
+  background: none;
+  color: var(--color-icon-default);
+  cursor: pointer;
+}
+
+.clear:hover {
+  background: var(--color-card-bg-hover);
+}
+
+.clear:focus-visible {
+  outline: 2px solid var(--color-focus-ring);
+}
+
+.popover {
+  position: absolute;
+  top: calc(100% + 4px);
+  left: 0;
+  right: 0;
+  z-index: 10;
+  overflow: hidden;
+  border-radius: var(--radius-md);
+  background: var(--color-background-raised);
+  box-shadow: var(--elevation-popover);
+}
+
+.list {
+  display: flex;
+  flex-direction: column;
+  max-height: 420px;
+  padding: var(--spacing-xs);
+  overflow-y: auto;
+}
+
+.groupTitle {
+  padding: var(--spacing-sm) var(--spacing-sm) var(--spacing-xs);
+  color: var(--color-text-secundary);
+  font-family: var(--typography-family-body);
+  font-weight: var(--typography-weight-medium);
+  font-size: var(--typography-size-2xs);
+  line-height: var(--typography-line-height-snug);
+}
+
+.hint {
+  margin: 0;
+  padding: var(--spacing-sm) var(--spacing-md);
+  border-top: 1px solid var(--color-border-default);
+  color: var(--color-text-secundary);
+  font-family: var(--typography-family-body);
+  font-size: var(--typography-size-2xs);
+  line-height: var(--typography-line-height-snug);
+}
+
+.empty {
+  padding: var(--spacing-lg) var(--spacing-md);
+  text-align: center;
+}
+
+.emptyTitle {
+  margin: 0 0 var(--spacing-xs);
+  color: var(--color-text-primary);
+  font-family: var(--typography-family-body);
+  font-size: var(--typography-size-xs);
+  line-height: var(--typography-line-height-relaxed);
+}
+
+.emptyHelp {
+  margin: 0;
+  color: var(--color-text-secundary);
+  font-family: var(--typography-family-body);
+  font-size: var(--typography-size-2xs);
+  line-height: var(--typography-line-height-snug);
+}
+
+/* Fila de resultado (794:278) */
+.fila {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--spacing-sm);
+  padding: calc(var(--spacing-sm) - 1.5px) calc(var(--spacing-md) - 1.5px);
+  border: 1.5px solid transparent;
+  border-radius: var(--radius-sm);
+  cursor: pointer;
+}
+
+.fila > svg {
+  margin-top: 2px;
+}
+
+.fila:hover,
+.fila[data-state='hover'] {
+  background: var(--color-card-bg-hover);
+}
+
+/* Activo (teclado ↑↓) */
+.fila[data-activo] {
+  background: var(--button-tertiary-bg-hover);
+  border-color: var(--color-focus-ring);
+}
+
+/* Sin posicionar: borde punteado */
+.fila[data-sin-posicion]:not([data-activo]) {
+  border: 1px dashed var(--color-icon-subtle);
+  padding: calc(var(--spacing-sm) - 1px) calc(var(--spacing-md) - 1px);
+}
+
+.filaTexto {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  min-width: 0;
+  font-family: var(--typography-family-body);
+  font-weight: var(--typography-weight-regular);
+}
+
+.filaNombre {
+  overflow: hidden;
+  color: var(--color-text-primary);
+  font-size: var(--typography-size-sm);
+  line-height: var(--typography-line-height-loose);
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.filaNombre b {
+  font-weight: var(--typography-weight-bold);
+}
+
+.filaDetalle {
+  color: var(--color-text-secundary);
+  font-size: var(--typography-size-xs);
+  line-height: var(--typography-line-height-relaxed);
+}
+
+.filaSector {
+  flex-shrink: 0;
+  color: var(--color-text-secundary);
+  font-family: var(--typography-family-body);
+  font-size: var(--typography-size-2xs);
+  line-height: var(--typography-line-height-snug);
+}

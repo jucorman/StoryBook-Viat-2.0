@@ -1,0 +1,50 @@
+/* Piezas compartidas por los popovers de acción */
+.etiqueta {
+  margin: 0;
+  color: var(--color-text-primary);
+  font-family: var(--typography-family-body);
+  font-weight: var(--typography-weight-bold);
+  font-size: var(--typography-size-2xs);
+  line-height: var(--typography-line-height-snug);
+  letter-spacing: 0.2px;
+  text-transform: uppercase;
+}
+
+.eyebrow {
+  margin: 0;
+  color: var(--color-text-secundary);
+  font-family: var(--typography-family-heading);
+  font-weight: var(--typography-weight-bold);
+  font-size: var(--typography-size-2xs);
+  line-height: var(--typography-line-height-tight);
+  letter-spacing: 0.6px;
+  text-transform: uppercase;
+}
+
+.seccion {
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-sm);
+}
+
+.ayuda {
+  margin: 0;
+  color: var(--color-text-secundary);
+  font-family: var(--typography-family-body);
+  font-size: var(--typography-size-2xs);
+  line-height: var(--typography-line-height-snug);
+}
+
+.divisor {
+  width: 100%;
+  height: 1px;
+  margin: 0;
+  border: 0;
+  background: var(--color-border-default);
+}
+
+.acciones {
+  display: flex;
+  justify-content: flex-end;
+  gap: var(--spacing-sm);
+}

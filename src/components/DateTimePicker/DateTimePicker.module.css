@@ -1,0 +1,70 @@
+/* Figma · Date Time Picker (102:17) */
+.box {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--spacing-sm);
+  height: 40px;
+  padding: 0 var(--spacing-md);
+  cursor: pointer;
+}
+
+.box:focus-within:not([aria-readonly='true']) {
+  border-color: var(--color-focus-ring);
+  box-shadow: inset 0 0 0 0.5px var(--color-focus-ring);
+}
+
+.box[data-disabled] {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+.box[aria-readonly='true'] {
+  cursor: default;
+}
+
+.value,
+.placeholder {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.placeholder {
+  color: var(--color-text-secundary);
+}
+
+.icon {
+  flex-shrink: 0;
+  color: var(--color-text-secundary);
+}
+
+.box[aria-invalid='true'] .icon {
+  color: var(--color-input-text-danger);
+}
+
+/*
+ * Input nativo superpuesto e invisible: recibe el foco, el teclado y abre el
+ * selector del navegador. El texto visible usa el formato de Figma.
+ */
+.native {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  opacity: 0;
+  cursor: inherit;
+}
+
+.native::-webkit-calendar-picker-indicator {
+  display: none;
+}
+
+.box[data-disabled]:hover {
+  border-color: var(--color-border-default);
+  box-shadow: none;
+}

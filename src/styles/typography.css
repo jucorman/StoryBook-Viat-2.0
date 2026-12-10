@@ -1,0 +1,26 @@
+/* Estilos de texto de Figma (Text Styles) como clases utilitarias. */
+.t-display-heading { font: var(--typography-weight-bold) var(--typography-size-lg) / var(--typography-line-height-loose-xl) var(--typography-family-heading); letter-spacing: -0.2px; }
+.t-heading-section { font: var(--typography-weight-bold) var(--typography-size-md) / var(--typography-line-height-relaxed) var(--typography-family-heading); }
+.t-label-eyebrow { font: var(--typography-weight-bold) var(--typography-size-2xs) / var(--typography-line-height-tight) var(--typography-family-heading); letter-spacing: 0.6px; }
+
+.t-body-xs-regular { font: var(--typography-weight-regular) var(--typography-size-xs) / var(--typography-line-height-relaxed) var(--typography-family-body); }
+.t-body-xs-medium { font: var(--typography-weight-medium) var(--typography-size-xs) / var(--typography-line-height-relaxed) var(--typography-family-body); }
+.t-body-xs-bold { font: var(--typography-weight-bold) var(--typography-size-xs) / var(--typography-line-height-relaxed) var(--typography-family-body); }
+.t-body-xs-medium-underline { font: var(--typography-weight-medium) var(--typography-size-xs) / var(--typography-line-height-relaxed) var(--typography-family-body); text-decoration: underline; }
+
+.t-body-sm-regular { font: var(--typography-weight-regular) var(--typography-size-sm) / var(--typography-line-height-loose) var(--typography-family-body); }
+.t-body-sm-medium { font: var(--typography-weight-medium) var(--typography-size-sm) / var(--typography-line-height-loose) var(--typography-family-body); }
+.t-body-sm-bold { font: var(--typography-weight-bold) var(--typography-size-sm) / var(--typography-line-height-loose) var(--typography-family-body); }
+
+.t-body-m-regular { font: var(--typography-weight-regular) var(--typography-size-md) / var(--typography-line-height-loose) var(--typography-family-body); }
+.t-body-m-medium { font: var(--typography-weight-medium) var(--typography-size-md) / var(--typography-line-height-loose) var(--typography-family-body); }
+.t-body-m-bold { font: var(--typography-weight-bold) var(--typography-size-md) / var(--typography-line-height-loose) var(--typography-family-body); }
+
+.t-caption-regular { font: var(--typography-weight-regular) var(--typography-size-2xs) / var(--typography-line-height-snug) var(--typography-family-body); }
+.t-caption-medium { font: var(--typography-weight-medium) var(--typography-size-2xs) / var(--typography-line-height-snug) var(--typography-family-body); letter-spacing: 0.2px; }
+.t-caption-bold { font: var(--typography-weight-bold) var(--typography-size-2xs) / var(--typography-line-height-snug) var(--typography-family-body); letter-spacing: 0.2px; }
+
+.t-mono-data { font: var(--typography-weight-medium) var(--typography-size-xs) / var(--typography-line-height-normal) var(--typography-family-mono); }
+.t-mono-label { font: var(--typography-weight-regular) var(--typography-size-2xs) / var(--typography-line-height-snug) var(--typography-family-mono); }
+
+.t-data-large { font: var(--typography-weight-medium) var(--typography-size-lg) / var(--typography-line-height-loose-xl) var(--typography-family-body); }

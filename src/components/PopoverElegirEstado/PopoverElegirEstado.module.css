@@ -1,0 +1,116 @@
+/* Figma · Popover · Elegir estado (1607:128) y Opción de estado (1607:38) */
+.popover {
+  gap: var(--spacing-xs);
+  width: 312px;
+  padding: var(--spacing-lg) var(--spacing-md) var(--spacing-md);
+}
+
+.encabezado {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  padding: 0 var(--spacing-xs) var(--spacing-sm);
+  font-family: var(--typography-family-body);
+}
+
+.equipo {
+  margin: 0;
+  font-weight: var(--typography-weight-medium);
+  font-size: var(--typography-size-sm);
+  line-height: var(--typography-line-height-loose);
+}
+
+.ruta {
+  margin: 0;
+  color: var(--color-text-secundary);
+  font-size: var(--typography-size-2xs);
+  line-height: var(--typography-line-height-snug);
+}
+
+.menu {
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-xs);
+}
+
+.separador {
+  padding: var(--spacing-sm) 0 2px var(--spacing-xs);
+}
+
+.opcion {
+  display: flex;
+  align-items: center;
+  gap: var(--spacing-md);
+  width: 100%;
+  min-height: 46px;
+  padding: 8px 6px 8px 10px; /* 10/8/10/12 menos el borde de 2px */
+  border: 2px solid transparent;
+  border-radius: var(--radius-md);
+  background: transparent;
+  color: var(--color-text-primary);
+  text-align: left;
+  cursor: pointer;
+  transition: background-color var(--motion-duration-fast) var(--motion-easing-standard);
+}
+
+.opcion:hover,
+.opcion[data-state='hover'] {
+  background: var(--button-tertiary-bg-hover);
+}
+
+.opcion:focus-visible,
+.opcion[data-state='focus'] {
+  outline: none;
+  border-color: var(--color-focus-ring);
+}
+
+.destacada {
+  background: var(--color-background-canvas);
+}
+
+.textos {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  gap: 2px;
+  min-width: 0;
+  font-family: var(--typography-family-body);
+}
+
+.accion {
+  font-weight: var(--typography-weight-medium);
+  font-size: var(--typography-size-xs);
+  line-height: var(--typography-line-height-relaxed);
+}
+
+.ayudaOpcion {
+  color: var(--color-text-secundary);
+  font-size: var(--typography-size-2xs);
+  line-height: var(--typography-line-height-snug);
+}
+
+.flecha {
+  flex-shrink: 0;
+  color: var(--color-icon-subtle);
+}
+
+.opcion:hover .flecha,
+.opcion:focus-visible .flecha,
+.opcion[data-state] .flecha {
+  color: var(--color-icon-default);
+}
+
+.pie {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--spacing-sm);
+  padding-top: var(--spacing-xs);
+}
+
+.esc {
+  color: var(--color-text-secundary);
+  font-family: var(--typography-family-body);
+  font-size: var(--typography-size-2xs);
+  line-height: var(--typography-line-height-snug);
+}

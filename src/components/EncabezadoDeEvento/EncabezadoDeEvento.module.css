@@ -1,0 +1,62 @@
+/* Figma · Encabezado de evento (1396:238) */
+.encabezado {
+  display: flex;
+  align-items: center;
+  gap: var(--spacing-md);
+  min-height: 40px;
+}
+
+.icono {
+  display: inline-flex;
+  flex-shrink: 0;
+  align-items: center;
+  justify-content: center;
+  width: 36px;
+  height: 36px;
+  border-radius: 18px;
+}
+
+.restriction {
+  background: var(--color-event-restriction-bg);
+  color: var(--color-event-restriction);
+}
+
+.activity {
+  background: var(--color-event-activity-bg);
+  color: var(--color-icon-default);
+}
+
+.maintenance {
+  background: var(--color-event-maintenance-bg);
+  color: var(--color-event-maintenance-icon);
+}
+
+.titulos {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  gap: 2px;
+  min-width: 0;
+  font-family: var(--typography-family-body);
+}
+
+.titulo,
+.subtitulo {
+  margin: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.titulo {
+  color: var(--color-text-primary);
+  font-weight: var(--typography-weight-medium);
+  font-size: var(--typography-size-sm);
+  line-height: var(--typography-line-height-loose);
+}
+
+.subtitulo {
+  color: var(--color-text-secundary);
+  font-size: var(--typography-size-xs);
+  line-height: var(--typography-line-height-relaxed);
+}

@@ -1,0 +1,125 @@
+/* Figma · Popover · Acopio (2419:270) */
+.resumen {
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-xs);
+}
+
+.total {
+  display: flex;
+  align-items: baseline;
+  gap: var(--spacing-sm);
+  margin: 0;
+  font-family: var(--typography-family-body);
+}
+
+.numero {
+  color: var(--color-text-primary);
+  font-weight: var(--typography-weight-medium);
+  font-size: var(--typography-size-lg);
+  line-height: 30px;
+}
+
+.anterior {
+  color: var(--color-text-secundary);
+}
+
+.flecha {
+  color: var(--color-text-secundary);
+  font-size: var(--typography-size-md);
+  line-height: var(--typography-line-height-loose);
+}
+
+.unidad {
+  color: var(--color-text-secundary);
+  font-size: var(--typography-size-sm);
+  line-height: var(--typography-line-height-loose);
+}
+
+.datos {
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-xs);
+  margin: 0;
+  font-family: var(--typography-family-body);
+}
+
+.datos > div {
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-xs);
+}
+
+.datos dt {
+  color: var(--color-text-secundary);
+  font-size: var(--typography-size-xs);
+  line-height: var(--typography-line-height-relaxed);
+}
+
+.datos dd {
+  margin: 0;
+  color: var(--color-text-primary);
+  font-weight: var(--typography-weight-medium);
+  font-size: var(--typography-size-sm);
+  line-height: var(--typography-line-height-loose);
+}
+
+.filaAjuste {
+  display: flex;
+  align-items: center;
+  gap: var(--spacing-md);
+}
+
+.ayudaAjuste {
+  color: var(--color-text-secundary);
+  font-family: var(--typography-family-body);
+  font-size: var(--typography-size-xs);
+  line-height: var(--typography-line-height-relaxed);
+}
+
+.historial {
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-sm);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  font-family: var(--typography-family-body);
+}
+
+.historial li {
+  display: flex;
+  align-items: center;
+  gap: var(--spacing-md);
+}
+
+/* Movimiento recién guardado */
+.historial li.nuevo {
+  padding: var(--spacing-xs) var(--spacing-sm);
+  border-radius: var(--radius-sm);
+  background: var(--color-card-bg-hover);
+}
+
+.hora {
+  width: 56px;
+  flex-shrink: 0;
+  color: var(--color-text-secundary);
+  font-family: var(--typography-family-mono);
+  font-weight: var(--typography-weight-medium);
+  font-size: var(--typography-size-xs);
+  line-height: var(--typography-line-height-normal);
+}
+
+.cambio {
+  flex: 1;
+  color: var(--color-text-primary);
+  font-size: var(--typography-size-sm);
+  line-height: var(--typography-line-height-loose);
+}
+
+.autor {
+  color: var(--color-text-secundary);
+  font-size: var(--typography-size-xs);
+  line-height: var(--typography-line-height-relaxed);
+  white-space: nowrap;
+}

@@ -1,0 +1,95 @@
+/* Figma · Tooltip (1395:21) */
+.bubbleWrap {
+  display: inline-flex;
+  align-items: center;
+  color: var(--color-background-inverse);
+  pointer-events: none;
+}
+
+.bubble {
+  padding: var(--spacing-xs) var(--spacing-sm);
+  border-radius: var(--radius-sm);
+  background: var(--color-background-inverse);
+  color: var(--color-text-inverse);
+  font-family: var(--typography-family-body);
+  font-weight: var(--typography-weight-medium);
+  font-size: var(--typography-size-2xs);
+  line-height: var(--typography-line-height-snug);
+  letter-spacing: 0.2px;
+  white-space: nowrap;
+}
+
+.arrow {
+  flex-shrink: 0;
+}
+
+/* top: globo arriba, flecha abajo apuntando al elemento */
+.top {
+  flex-direction: column;
+}
+.top .arrow {
+  margin-top: -1px;
+}
+
+.bottom {
+  flex-direction: column-reverse;
+}
+.bottom .arrow {
+  transform: rotate(180deg);
+  margin-bottom: -1px;
+}
+
+/* right: globo a la derecha del elemento, flecha a la izquierda */
+.right {
+  flex-direction: row-reverse;
+}
+.right .arrow {
+  transform: rotate(90deg);
+  margin: 0 -3px 0 -2px;
+}
+
+.left {
+  flex-direction: row;
+}
+.left .arrow {
+  transform: rotate(-90deg);
+  margin: 0 -2px 0 -3px;
+}
+
+/* ---------- Posicionamiento relativo al disparador ---------- */
+.anchor {
+  position: relative;
+  display: inline-flex;
+}
+
+.floating {
+  position: absolute;
+  z-index: 10;
+  animation: tooltip-in var(--motion-duration-fast) var(--motion-easing-decelerate);
+}
+.floating.top {
+  bottom: calc(100% + 4px);
+  left: 50%;
+  translate: -50% 0;
+}
+.floating.bottom {
+  top: calc(100% + 4px);
+  left: 50%;
+  translate: -50% 0;
+}
+.floating.right {
+  left: calc(100% + 4px);
+  top: 50%;
+  translate: 0 -50%;
+}
+.floating.left {
+  right: calc(100% + 4px);
+  top: 50%;
+  translate: 0 -50%;
+}
+
+@keyframes tooltip-in {
+  from {
+    opacity: 0;
+  }
+}

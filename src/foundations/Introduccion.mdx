@@ -1,0 +1,38 @@
+import { Meta } from '@storybook/blocks';
+
+<Meta title="Introducción" />
+
+# VIAT — Design System
+
+Tokens, estilos y componentes core del **Visualizador Integral de Actividades en Terreno** (Codelco).
+Implementación en React + TypeScript del archivo de Figma *Codelco — Design System* (v1.0).
+
+## Cómo está organizado
+
+| Sección | Contenido |
+| --- | --- |
+| **Foundations** | Color (primitivos y semánticos Light/Dark), tipografía, espaciado, radios, elevación, motion e íconos. |
+| **Átomos** | Button, Icon Button, Badge, Toggle, Checkbox, Tooltip y Enlace. |
+| Moléculas *(próxima fase)* | Text Input, Textarea, Date Time Picker, Stepper, Tabs, Paginación, Popovers… |
+| Organismos *(próxima fase)* | Modal, Select, Menú lateral, Topbar, Paneles. |
+
+## Reglas base
+
+- Los componentes **siempre usan tokens semánticos** (`--color-*`, `--button-*`), nunca primitivos (`--neutral-*`, `--brand-*`).
+- **Tema**: cambia entre Light y Dark con el botón *Tema* de la barra superior. En código, usa `data-theme="dark"` en `<html>` o en cualquier contenedor.
+- **Accesibilidad**: texto ≥ 12px, contraste WCAG AA, foco visible con `--color-focus-ring` y áreas de clic ≥ 24px.
+- **Íconos**: Lucide con trazo de 1.5 constante y color por `--color-icon-*`.
+
+## Uso
+
+```tsx
+import { Button, Badge } from 'viat-design-system';
+
+<Button variant="primary">Guardar turno</Button>
+<Badge status="operativo" />
+```
+
+## Actualizar los tokens desde Figma
+
+1. Exporta las variables de Figma a `tokens/figma-variables.txt` (mismo formato).
+2. Ejecuta `npm run tokens`: se regeneran `src/tokens/tokens.css` y `tokens.json`.

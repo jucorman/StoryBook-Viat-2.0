@@ -1,0 +1,146 @@
+/* Figma · Button (13:14). Los selectores [data-state] permiten mostrar estados estáticos en la documentación. */
+.button {
+  --_bg: transparent;
+  --_fg: var(--button-tertiary-text);
+  --_border: transparent;
+
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  gap: var(--spacing-xs);
+  padding: var(--spacing-sm) var(--spacing-md);
+  border: 1px solid var(--_border);
+  border-radius: var(--radius-md);
+  background: var(--_bg);
+  color: var(--_fg);
+  font-family: var(--typography-family-body);
+  font-weight: var(--typography-weight-medium);
+  font-size: var(--typography-size-xs);
+  line-height: var(--typography-line-height-relaxed);
+  white-space: nowrap;
+  cursor: pointer;
+  transition:
+    background-color var(--motion-duration-fast) var(--motion-easing-standard),
+    color var(--motion-duration-fast) var(--motion-easing-standard);
+}
+
+.sm {
+  padding-block: var(--spacing-xs);
+}
+
+.icon {
+  display: inline-flex;
+}
+
+/* Focus: anillo de 2px (color/focus/ring) */
+.button:focus-visible,
+.button[data-state='focus'] {
+  outline: none;
+  border-color: var(--color-focus-ring);
+  box-shadow: inset 0 0 0 1px var(--color-focus-ring);
+}
+
+.button:disabled {
+  cursor: not-allowed;
+}
+
+.loading {
+  opacity: 0.7;
+  cursor: progress;
+}
+
+/* ---------- Primary ---------- */
+.primary {
+  --_bg: var(--button-primary-bg-default);
+  --_fg: var(--button-primary-text);
+}
+.primary:not(:disabled, .loading):hover,
+.primary[data-state='hover'] {
+  --_bg: var(--button-primary-bg-hover);
+}
+.primary:not(:disabled, .loading):active,
+.primary[data-state='pressed'] {
+  --_bg: var(--button-primary-bg-pressed);
+}
+.primary:disabled {
+  --_bg: var(--button-primary-bg-disabled);
+  --_fg: var(--button-primary-text-disabled);
+}
+
+/* ---------- Secondary ---------- */
+.secondary {
+  --_border: var(--button-secondary-border);
+  --_fg: var(--button-secondary-text);
+}
+.secondary:not(:disabled, .loading):hover,
+.secondary[data-state='hover'] {
+  --_bg: var(--button-secondary-bg-hover);
+}
+.secondary:not(:disabled, .loading):active,
+.secondary[data-state='pressed'] {
+  --_bg: var(--button-secondary-bg-pressed);
+}
+.secondary:disabled {
+  --_border: var(--button-secondary-border-disabled);
+  --_fg: var(--button-secondary-text-disabled);
+}
+
+/* ---------- Tertiary (ghost) ---------- */
+.tertiary {
+  --_fg: var(--button-tertiary-text);
+}
+.tertiary:not(:disabled, .loading):hover,
+.tertiary[data-state='hover'] {
+  --_bg: var(--button-tertiary-bg-hover);
+}
+.tertiary:not(:disabled, .loading):active,
+.tertiary[data-state='pressed'] {
+  --_bg: var(--button-tertiary-bg-pressed);
+}
+.tertiary.selected {
+  --_bg: var(--button-tertiary-bg-selected);
+  --_fg: var(--button-tertiary-text-selected);
+}
+.tertiary:disabled {
+  --_fg: var(--button-tertiary-text-disabled);
+}
+.tertiary:disabled .label {
+  opacity: 0.4;
+}
+
+/* ---------- Link ---------- */
+.link {
+  --_fg: var(--button-link-text);
+  padding-inline: 0;
+}
+.link:not(:disabled):hover,
+.link[data-state='hover'] {
+  --_fg: var(--button-link-text-hover);
+  text-decoration: underline;
+}
+.link:not(:disabled):active,
+.link[data-state='pressed'] {
+  --_fg: var(--button-link-text-pressed);
+  text-decoration: underline;
+}
+.link:disabled {
+  --_fg: var(--button-link-text-disabled);
+}
+
+/* ---------- Danger ---------- */
+.danger {
+  --_bg: var(--button-danger-bg-default);
+  --_fg: var(--button-danger-text);
+}
+.danger:not(:disabled, .loading):hover,
+.danger[data-state='hover'] {
+  --_bg: var(--button-danger-bg-hover);
+}
+.danger:not(:disabled, .loading):active,
+.danger[data-state='pressed'] {
+  --_bg: var(--button-danger-bg-pressed);
+}
+.danger:disabled {
+  --_bg: var(--button-danger-bg-disabled);
+  --_fg: var(--button-danger-text-disabled);
+}

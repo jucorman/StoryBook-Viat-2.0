@@ -1,0 +1,54 @@
+/* Figma · Text Field (654:82), Textarea Field (659:1716), Select Field (659:1656) */
+.field {
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-xs);
+  width: 100%;
+  max-width: 100%;
+}
+
+.labelRow {
+  display: flex;
+  gap: var(--spacing-xs);
+  font-family: var(--typography-family-body);
+  font-size: var(--typography-size-sm);
+  line-height: var(--typography-line-height-loose);
+}
+
+.label {
+  font-weight: var(--typography-weight-medium);
+  color: var(--color-text-primary);
+}
+
+.optional {
+  font-weight: var(--typography-weight-regular);
+  color: var(--color-text-secundary);
+}
+
+.disabled .label {
+  color: var(--color-text-secundary);
+}
+
+.helperRow {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--spacing-xs);
+  color: var(--color-text-secundary);
+  font-family: var(--typography-family-body);
+  font-size: var(--typography-size-sm);
+  line-height: var(--typography-line-height-loose);
+}
+
+.helperRow b,
+.helperRow strong {
+  font-weight: var(--typography-weight-bold);
+}
+
+.error {
+  color: var(--color-etiquetas-text-danger);
+}
+
+.alert {
+  flex-shrink: 0;
+  margin-top: 5px;
+}

@@ -1,0 +1,6 @@
+.textarea {
+  display: block;
+  min-height: 88px;
+  padding: 7px 11px;
+  resize: vertical;
+}

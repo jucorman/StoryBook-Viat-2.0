@@ -1,0 +1,39 @@
+@import '../tokens/tokens.css';
+@import './typography.css';
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  background: var(--color-background-canvas);
+  color: var(--color-text-primary);
+  font-family: var(--typography-family-body);
+  font-size: var(--typography-size-xs);
+  line-height: var(--typography-line-height-relaxed);
+  -webkit-font-smoothing: antialiased;
+}
+
+@keyframes viat-spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+/* Docs de Storybook: el lienzo de cada historia hereda el tema activo */
+.docs-story {
+  background: var(--color-background-canvas) !important;
+}

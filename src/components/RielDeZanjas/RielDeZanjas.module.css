@@ -1,0 +1,124 @@
+/* Figma · Riel de zanjas (1396:159) y Tirador (1395:31) */
+.riel {
+  width: 100%;
+  padding-top: 28px; /* espacio para el tooltip del tirador */
+  user-select: none;
+}
+
+.area {
+  position: relative;
+  height: 24px;
+  margin: 0 8px;
+  touch-action: none;
+  cursor: pointer;
+}
+
+.pista {
+  position: absolute;
+  inset: 9px 0 auto;
+  height: 6px;
+  border-radius: 3px;
+  background: var(--color-map-road);
+}
+
+.marca {
+  position: absolute;
+  top: 7px;
+  width: 1px;
+  height: 10px;
+  margin-left: -0.5px;
+  background: var(--color-border-default);
+}
+
+.tramo {
+  position: absolute;
+  top: 8px;
+  height: 8px;
+  border-radius: 4px;
+  background: var(--color-event-restriction);
+  transition: left 80ms linear, width 80ms linear;
+}
+
+/* Tirador: área de 24×24 con el centro como ancla */
+.tirador {
+  position: absolute;
+  top: 0;
+  width: 24px;
+  height: 24px;
+  margin-left: -12px;
+  border-radius: 50%;
+  outline: none;
+  cursor: grab;
+  transition: left 80ms linear;
+}
+
+.tirador::before {
+  content: '';
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 12px;
+  height: 12px;
+  border: 2.5px solid var(--color-event-restriction);
+  border-radius: 50%;
+  background: var(--color-background-surface);
+  transform: translate(-50%, -50%);
+  transition:
+    width var(--motion-duration-fast) var(--motion-easing-standard),
+    height var(--motion-duration-fast) var(--motion-easing-standard),
+    box-shadow var(--motion-duration-fast) var(--motion-easing-standard);
+}
+
+/* Hover: el círculo crece a 16 */
+.tirador[data-state='hover']::before {
+  width: 16px;
+  height: 16px;
+}
+
+/* Focus: anillo de foco para teclado */
+.tirador[data-state='focus']::before {
+  width: 16px;
+  height: 16px;
+  box-shadow:
+    0 0 0 2px var(--color-background-surface),
+    0 0 0 4px var(--color-focus-ring);
+}
+
+/* Arrastrando: 18 + halo */
+.tirador[data-state='arrastrando'] {
+  cursor: grabbing;
+  transition: none;
+}
+
+.tirador[data-state='arrastrando']::before {
+  width: 18px;
+  height: 18px;
+  box-shadow: 0 0 0 5px var(--color-event-restriction-bg);
+}
+
+.riel:has(.tirador[data-state='arrastrando']) .tramo {
+  transition: none;
+}
+
+.tooltip {
+  position: absolute;
+  bottom: calc(100% - 2px);
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 1;
+}
+
+.extremos {
+  display: flex;
+  justify-content: space-between;
+  margin-top: 6px;
+  color: var(--color-text-secundary);
+  font-family: var(--typography-family-mono);
+  font-size: var(--typography-size-2xs);
+  line-height: var(--typography-line-height-snug);
+}
+
+.disabled {
+  opacity: 0.5;
+  pointer-events: none;
+}

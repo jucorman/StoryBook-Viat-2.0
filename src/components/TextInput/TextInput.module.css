@@ -1,0 +1,5 @@
+.input {
+  height: 40px;
+  padding: 0 var(--spacing-md);
+  text-overflow: ellipsis;
+}

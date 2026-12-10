@@ -1,0 +1,22 @@
+import { Meta } from '@storybook/blocks';
+import { IconGallery } from '../docs/Foundations';
+
+<Meta title="Foundations/Iconos" />
+
+# Iconos
+
+El DS usa **[Lucide](https://lucide.dev)** (licencia ISC) con **trazo constante de 1.5** en todos los tamaños (16, 20 y 24px)
+y color por token `--color-icon-*`.
+
+```tsx
+import { Lock } from 'lucide-react';
+import { Icon } from 'viat-design-system';
+
+<Icon icon={Lock} size={20} tone="subtle" />
+```
+
+Sin `label` el ícono es decorativo (`aria-hidden`). Si transmite información por sí solo, pasa un `label`.
+
+<IconGallery />
+
+> Los glifos propios de equipos (dumper, jumbo, LHD, esqueleto) quedan para la fase de Moléculas, junto con *Fila de equipo*.

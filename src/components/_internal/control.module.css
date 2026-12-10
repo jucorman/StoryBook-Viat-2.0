@@ -1,0 +1,55 @@
+/* Caja compartida de Text Input, Textarea y Select (estados de Figma). */
+.control {
+  width: 100%;
+  border: 1px solid var(--color-border-default);
+  border-radius: var(--radius-md);
+  background: var(--color-background-surface);
+  color: var(--color-text-primary);
+  font-family: var(--typography-family-body);
+  font-weight: var(--typography-weight-regular);
+  font-size: var(--typography-size-sm);
+  line-height: var(--typography-line-height-loose);
+  outline: none;
+  transition:
+    border-color var(--motion-duration-fast) var(--motion-easing-standard),
+    box-shadow var(--motion-duration-fast) var(--motion-easing-standard);
+}
+
+.control::placeholder {
+  color: var(--color-text-secundary);
+  opacity: 1;
+}
+
+/* Hover: borde 1.5px color/text/secundary */
+.control:not(:disabled, [readonly], [aria-readonly='true'], [aria-invalid='true']):hover,
+.control[data-state='hover'] {
+  border-color: var(--color-text-secundary);
+  box-shadow: inset 0 0 0 0.5px var(--color-text-secundary);
+}
+
+/* Focus: borde 1.5px color/focus/ring */
+.control:not([readonly], [aria-readonly='true']):focus-visible,
+.control:not([readonly], [aria-readonly='true'])[aria-expanded='true'],
+.control[data-state='focus'] {
+  border-color: var(--color-focus-ring);
+  box-shadow: inset 0 0 0 0.5px var(--color-focus-ring);
+}
+
+/* Error: fondo y borde de validación */
+.control[aria-invalid='true'] {
+  background: var(--color-input-bg-danger);
+  border-color: var(--color-border-error);
+}
+
+/* Disabled */
+.control:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+/* Read-only: sin borde, solo superficie */
+.control[readonly],
+.control[aria-readonly='true'] {
+  border-color: transparent;
+  box-shadow: none;
+}

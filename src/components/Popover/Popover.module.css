@@ -1,0 +1,85 @@
+/* Figma · Popover (226:4) */
+.popover {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  border: 1px solid var(--color-border-default);
+  box-shadow: var(--elevation-popover);
+  color: var(--color-text-primary);
+  font-family: var(--typography-family-body);
+  --_bg: var(--color-background-raised);
+  background: var(--_bg);
+}
+
+.info {
+  gap: var(--spacing-xs);
+  width: 220px;
+  padding: var(--spacing-md);
+  border-radius: var(--radius-md);
+}
+
+.panel {
+  --_bg: var(--color-background-surface);
+  gap: var(--spacing-lg);
+  width: 360px;
+  padding: var(--spacing-lg);
+  border-radius: var(--radius-lg);
+}
+
+.titulo {
+  margin: 0;
+  font-weight: var(--typography-weight-medium);
+  font-size: var(--typography-size-sm);
+  line-height: var(--typography-line-height-loose);
+}
+
+.texto {
+  margin: 0;
+  color: var(--color-text-secundary);
+  font-size: var(--typography-size-2xs);
+  line-height: var(--typography-line-height-snug);
+}
+
+/* Punta: cuadrado girado con el mismo fondo y borde que la superficie */
+.punta {
+  position: absolute;
+  width: 11px;
+  height: 11px;
+  background: var(--_bg);
+  border: 1px solid var(--color-border-default);
+  transform: rotate(45deg);
+}
+
+.punta-top,
+.punta-bottom {
+  left: var(--punta-offset, calc(50% - 6px));
+}
+
+.punta-left,
+.punta-right {
+  top: var(--punta-offset, calc(50% - 6px));
+}
+
+.punta-top {
+  top: -6.5px;
+  border-right: 0;
+  border-bottom: 0;
+}
+
+.punta-bottom {
+  bottom: -6.5px;
+  border-left: 0;
+  border-top: 0;
+}
+
+.punta-left {
+  left: -6.5px;
+  border-top: 0;
+  border-right: 0;
+}
+
+.punta-right {
+  right: -6.5px;
+  border-bottom: 0;
+  border-left: 0;
+}

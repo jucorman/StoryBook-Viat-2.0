@@ -1,0 +1,28 @@
+/* Figma · Popover · Tramo (1393:11297) */
+.resultado {
+  display: flex;
+  align-items: baseline;
+  gap: var(--spacing-sm);
+  margin: 0;
+  font-family: var(--typography-family-body);
+}
+
+.rango {
+  color: var(--color-text-primary);
+  font-weight: var(--typography-weight-medium);
+  font-size: var(--typography-size-md);
+  line-height: var(--typography-line-height-loose);
+}
+
+.conteo {
+  color: var(--color-text-secundary);
+  font-size: var(--typography-size-xs);
+  line-height: var(--typography-line-height-relaxed);
+}
+
+.control {
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-sm);
+  margin-top: calc(-1 * var(--spacing-lg)); /* el riel ya reserva espacio arriba para el tooltip */
+}
