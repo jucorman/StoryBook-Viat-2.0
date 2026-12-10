@@ -1,0 +1,1 @@
+const o="_etiqueta_1512p_2",c="_eyebrow_1512p_13",e="_seccion_1512p_24",s="_ayuda_1512p_30",_="_divisor_1512p_38",i="_acciones_1512p_46",t={etiqueta:o,eyebrow:c,seccion:e,ayuda:s,divisor:_,acciones:i};export{t as p};

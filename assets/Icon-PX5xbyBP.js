@@ -1,0 +1,10 @@
+import{j as o}from"./jsx-runtime-Cf8x2fCZ.js";function t({icon:n,size:r=20,tone:a="inherit",label:e,style:l,...i}){return o.jsx(n,{size:r,strokeWidth:1.5,absoluteStrokeWidth:!0,"aria-hidden":e?void 0:!0,"aria-label":e,role:e?"img":void 0,style:{color:a==="inherit"?void 0:`var(--color-icon-${a})`,flexShrink:0,...l},...i})}t.__docgenInfo={description:"Ícono del DS VIAT: Lucide con trazo constante de 1.5 en todos los tamaños\ny color por token `color/icon/*`.",methods:[],displayName:"Icon",props:{icon:{required:!0,tsType:{name:"LucideIcon"},description:"Ícono de lucide-react (la librería de íconos del DS es Lucide)."},size:{required:!1,tsType:{name:"union",raw:"16 | 20 | 24 | number",elements:[{name:"literal",value:"16"},{name:"literal",value:"20"},{name:"literal",value:"24"},{name:"number"}]},description:"Tamaño en px. El DS usa 16, 20 y 24.",defaultValue:{value:"20",computed:!1}},tone:{required:!1,tsType:{name:"union",raw:"IconTone | 'inherit'",elements:[{name:"union",raw:`| 'default'
+| 'subtle'
+| 'disabled'
+| 'inverse'
+| 'brand'
+| 'link'
+| 'success'
+| 'warning'
+| 'warning-strong'
+| 'danger'`,elements:[{name:"literal",value:"'default'"},{name:"literal",value:"'subtle'"},{name:"literal",value:"'disabled'"},{name:"literal",value:"'inverse'"},{name:"literal",value:"'brand'"},{name:"literal",value:"'link'"},{name:"literal",value:"'success'"},{name:"literal",value:"'warning'"},{name:"literal",value:"'warning-strong'"},{name:"literal",value:"'danger'"}]},{name:"literal",value:"'inherit'"}]},description:"Color por token color/icon/*. Usa `inherit` para heredar currentColor.",defaultValue:{value:"'inherit'",computed:!1}},label:{required:!1,tsType:{name:"string"},description:"Texto accesible. Sin label el ícono es decorativo (aria-hidden)."}},composes:["Omit"]};export{t as I};
