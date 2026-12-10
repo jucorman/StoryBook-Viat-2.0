@@ -43,3 +43,5 @@ export { ChipNivel, type ChipNivelProps, type SectorOpcion } from './components/
 export { Perfil, AvatarPerfil, MenuDePerfil, itemsGestionPorPerfil, escalaTexto, type PerfilProps, type AvatarPerfilProps, type MenuDePerfilProps, type PerfilUsuario, type TamanoTexto, type ItemGestion } from './components/Perfil/Perfil';
 export { PanelEquipos, fasePorDefecto, type PanelEquiposProps, type EquipoPanel, type FasePanel } from './components/PanelEquipos/PanelEquipos';
 export { GrupoDeEquipos, type GrupoDeEquiposProps } from './components/PanelEquipos/GrupoDeEquipos';
+export { PanelEventos, type PanelEventosProps, type EventoEnCurso } from './components/PanelEventos/PanelEventos';
+export { PanelTurno, type PanelTurnoProps, type NotaTurno } from './components/PanelTurno/PanelTurno';

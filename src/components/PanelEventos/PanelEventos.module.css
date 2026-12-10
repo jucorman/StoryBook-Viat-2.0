@@ -1,0 +1,53 @@
+/* Figma · Panel Eventos (891:4900) */
+.nuevo {
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-md);
+}
+
+.cabecera {
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-xs);
+}
+
+.tramo {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--spacing-md);
+}
+
+.tramoTextos {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.tramoLabel {
+  font: var(--typography-weight-medium) var(--typography-size-xs) / var(--typography-line-height-relaxed) var(--typography-family-body);
+}
+
+.grupo {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.grupoTitulo {
+  display: flex;
+  align-items: center;
+  gap: var(--spacing-sm);
+  margin: 0 0 var(--spacing-xs);
+  font: var(--typography-weight-medium) var(--typography-size-sm) / var(--typography-line-height-loose) var(--typography-family-body);
+}
+
+.punto {
+  width: 8px;
+  height: 8px;
+  border-radius: var(--radius-full);
+}
+
+.restriction { background: var(--color-event-restriction); }
+.activity { background: var(--color-event-activity); }
+.maintenance { background: var(--color-event-maintenance-accent); }

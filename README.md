@@ -50,7 +50,8 @@ src/docs/                    ← helpers de documentación
   - ✅ Select, Buscador, Popover · Tramo, Popover · Acopio, Popover · Elegir estado (con Opción de estado) y Control de capas.
   - ✅ Modal, Menú lateral (con Rail Item) y Topbar (con Chip Nivel provisorio).
   - ✅ Perfil (Avatar + Menú de perfil) y Panel Equipos (con Grupo de equipos y estado Cargando).
-  - ⏳ Paneles Eventos, Turno, Historial y Vista general, y Modo histórico.
+  - ✅ Panel Eventos y Panel Turno.
+  - ⏳ Paneles Historial y Vista general, y Modo histórico.
 
 ### Decisiones de implementación que conviene validar en Figma
 
@@ -75,3 +76,6 @@ src/docs/                    ← helpers de documentación
 - **Menú de perfil · Coordinador**: la descripción de Figma dice que suma «Gestión de operadores», pero la variante Coordinador no muestra la sección Gestión. En código se sigue la descripción.
 - **Panel Equipos · fase**: si no se indica, se usa la regla sugerida en Figma (Puesta en marcha si más del 25% está sin posicionar), que sigue por validar.
 - **Panel Equipos · Sin posicionar**: el buscador interno es un campo propio de 40px (Figma usa *Text Input_buscador*). «Ver los N equipos» muestra todos los equipos sin posicionar.
+- **Paneles · estructura común**: Equipos, Eventos y Turno comparten `_internal/PanelLateral` (320px, encabezado con ✕, scroll).
+- **Fila de evento · Mantención de línea**: muestra → en vez de ⠿, porque abre su formulario en lugar de arrastrarse (así aparece en Panel Eventos).
+- **Panel Eventos · orden**: se siguió la variante del component set (Nuevo evento arriba, En curso abajo), aunque la descripción dice «En curso arriba».

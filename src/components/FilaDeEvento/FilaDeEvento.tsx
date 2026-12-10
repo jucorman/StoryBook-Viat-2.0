@@ -1,5 +1,5 @@
 import { forwardRef, type ButtonHTMLAttributes } from 'react';
-import { GripVertical } from 'lucide-react';
+import { ChevronRight, GripVertical } from 'lucide-react';
 import { IconoEvento, tiposDeEvento, type TipoEvento } from '../EncabezadoDeEvento/EncabezadoDeEvento';
 import styles from './FilaDeEvento.module.css';
 
@@ -32,7 +32,11 @@ export const FilaDeEvento = forwardRef<HTMLButtonElement, FilaDeEventoProps>(fun
         <IconoEvento tipo={tipo} />
       </span>
       <span className={styles.nombre}>{titulo}</span>
-      <GripVertical className={styles.arrastre} size={20} strokeWidth={1.5} absoluteStrokeWidth aria-hidden="true" />
+      {tipo === 'mantencion-de-linea' ? (
+        <ChevronRight className={styles.arrastre} size={20} strokeWidth={1.5} absoluteStrokeWidth aria-hidden="true" />
+      ) : (
+        <GripVertical className={styles.arrastre} size={20} strokeWidth={1.5} absoluteStrokeWidth aria-hidden="true" />
+      )}
     </button>
   );
 });

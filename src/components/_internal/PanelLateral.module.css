@@ -1,0 +1,84 @@
+/* Estructura de los paneles laterales (Figma · Panel Equipos / Eventos / Turno): 320px, padding 16, gap 12 */
+.panel {
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-md);
+  width: 320px;
+  height: 100%;
+  padding: var(--spacing-lg);
+  overflow-y: auto;
+  background: var(--color-card-bg-white);
+  border-right: 1px solid var(--color-border-default);
+  box-sizing: border-box;
+  color: var(--color-text-primary);
+}
+
+.encabezado {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: var(--spacing-sm);
+}
+
+.titulos {
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-xs);
+  min-width: 0;
+}
+
+.titulo {
+  margin: 0;
+  font: var(--typography-weight-bold) var(--typography-size-md) / var(--typography-line-height-relaxed) var(--typography-family-heading);
+}
+
+.subtitulo {
+  margin: 0;
+  color: var(--color-text-secundary);
+  font: var(--typography-weight-regular) var(--typography-size-2xs) / var(--typography-line-height-snug) var(--typography-family-body);
+}
+
+.eyebrow {
+  margin: 0;
+  color: var(--color-text-secundary);
+  font: var(--typography-weight-bold) var(--typography-size-2xs) / var(--typography-line-height-tight) var(--typography-family-heading);
+  letter-spacing: 0.6px;
+  text-transform: uppercase;
+}
+
+.divisor {
+  height: 1px;
+  flex-shrink: 0;
+  background: var(--color-border-default);
+}
+
+.ayuda {
+  margin: 0;
+  color: var(--color-text-secundary);
+  font: var(--typography-weight-regular) var(--typography-size-2xs) / var(--typography-line-height-snug) var(--typography-family-body);
+}
+
+.seccion {
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-sm);
+}
+
+.lista {
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-sm);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.vacio {
+  margin: 0;
+  padding: var(--spacing-md);
+  border: 1px dashed var(--color-border-default);
+  border-radius: var(--radius-md);
+  color: var(--color-text-secundary);
+  font: var(--typography-weight-regular) var(--typography-size-2xs) / var(--typography-line-height-snug) var(--typography-family-body);
+  text-align: center;
+}

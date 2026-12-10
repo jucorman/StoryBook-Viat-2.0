@@ -1,0 +1,33 @@
+/* Figma · Panel Turno (1455:271) */
+.nueva {
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-md);
+  padding: var(--spacing-md);
+  border-radius: var(--radius-md);
+  background: var(--color-background-canvas);
+}
+
+.nuevaCabecera {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.seccionTitulo {
+  margin: 0;
+  font: var(--typography-weight-medium) var(--typography-size-sm) / var(--typography-line-height-loose) var(--typography-family-body);
+}
+
+.notas {
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-md);
+  padding-top: var(--spacing-sm);
+}
+
+.soloLectura {
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-sm);
+}
