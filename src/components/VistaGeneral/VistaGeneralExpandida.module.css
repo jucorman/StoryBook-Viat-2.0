@@ -1,0 +1,33 @@
+/* Figma · Panel Vista general · vista expandida (1930:72414) */
+.vista { display: flex; flex-direction: column; min-height: 100%; background: var(--color-background-canvas); color: var(--color-text-primary); font-family: var(--typography-family-body); }
+.encabezado { display: flex; justify-content: space-between; align-items: center; padding: var(--spacing-lg) 32px; background: var(--color-background-surface); border-bottom: 1px solid var(--color-border-default); }
+.titulo { margin: 0; font: var(--typography-weight-bold) var(--typography-size-lg) / 30px var(--typography-family-heading); }
+.subtitulo { margin: 0; color: var(--color-text-secundary); font-size: var(--typography-size-xs); line-height: var(--typography-line-height-relaxed); }
+.derecha { display: flex; align-items: center; gap: var(--spacing-xl); }
+.hora { font: var(--typography-weight-bold) var(--typography-size-lg) / 30px var(--typography-family-heading); }
+.cuerpo { display: flex; flex-direction: column; gap: var(--spacing-lg); padding: var(--spacing-lg) 32px 32px; }
+.tarjetas { display: grid; grid-template-columns: repeat(4, 1fr); gap: var(--spacing-lg); }
+.columnas { display: grid; grid-template-columns: repeat(3, 1fr); gap: var(--spacing-lg); align-items: start; }
+.columna { display: flex; flex-direction: column; gap: var(--spacing-lg); }
+.card { display: flex; flex-direction: column; gap: var(--spacing-md); padding: var(--spacing-xl); border: 1px solid var(--color-border-default); border-radius: var(--radius-lg); background: var(--color-background-surface); }
+.cardTitulo { display: flex; justify-content: space-between; margin: 0; font: var(--typography-weight-bold) var(--typography-size-lg) / 30px var(--typography-family-heading); }
+.cuenta { color: var(--color-text-secundary); }
+.barras { display: flex; flex-direction: column; gap: var(--spacing-lg); }
+.lineas { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: var(--spacing-sm); }
+.linea, .lineaMantencion { display: flex; align-items: center; gap: var(--spacing-md); padding: 10px var(--spacing-lg); border-radius: var(--radius-md); background: var(--color-background-canvas); }
+.lineaMantencion { background: var(--color-event-maintenance-bg, var(--color-etiquetas-bg-parked-subtle)); }
+.lineaMantencion svg { color: var(--color-event-maintenance-icon); }
+.lineaNombre { flex: 1; font-size: var(--typography-size-sm); line-height: var(--typography-line-height-loose); }
+.lineaEstado { color: var(--color-text-secundary); font-size: var(--typography-size-xs); }
+.grupo { margin: 0; color: var(--color-text-secundary); font-size: var(--typography-size-sm); line-height: var(--typography-line-height-loose); }
+.divisor { height: 1px; background: var(--color-border-default); }
+.lista, .listaCambios { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: var(--spacing-md); }
+.listaCambios { gap: 0; }
+.item { display: flex; gap: var(--spacing-md); align-items: flex-start; }
+.item > svg { margin-top: 4px; flex-shrink: 0; }
+.textos { display: flex; flex-direction: column; flex: 1; min-width: 0; }
+.itemTitulo { font-size: var(--typography-size-sm); line-height: var(--typography-line-height-loose); }
+.detalle { color: var(--color-text-secundary); font-size: var(--typography-size-xs); line-height: var(--typography-line-height-relaxed); }
+.tiempo { font-size: var(--typography-size-sm); line-height: var(--typography-line-height-loose); white-space: nowrap; align-self: center; }
+.iconoRestriccion { color: var(--color-icon-danger); }
+@media (max-width: 1100px) { .columnas { grid-template-columns: 1fr; } .tarjetas { grid-template-columns: 1fr 1fr; } }

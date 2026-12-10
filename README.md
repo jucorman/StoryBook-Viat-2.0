@@ -52,7 +52,14 @@ src/docs/                    ← helpers de documentación
   - ✅ Perfil (Avatar + Menú de perfil) y Panel Equipos (con Grupo de equipos y estado Cargando).
   - ✅ Panel Eventos y Panel Turno.
   - ✅ Panel Historial.
-  - ⏳ Vista general y Modo histórico.
+  - ✅ Panel Vista general (320px) y Vista general expandida (pantalla completa), con Tarjeta de estado, Fila de cambio, Fila colapsable, Fila de barra y Matriz sector × estado.
+  - ✅ Modo histórico: Banda, marco del mapa (borde inverso 3px) y Selector de momento.
+
+### Decisiones · Vista general y Modo histórico
+- La vista expandida de Figma también trae «Por tipo de equipo» y «Disponibilidad del turno» (gráfico hora a hora), pero quedan fuera del frame visible; no se implementaron.
+- La tarjeta activa (filtro del mapa) no tiene estado en Figma: se marca con borde de 2px en `text/primary`.
+- Selector de momento: el límite («¿solo la secuencia actual?») está por validar en Figma; en código se pasa con `min`/`max` y fuera de rango muestra error y deshabilita «Ver el mapa».
+- Íconos Material (report, warning, block, build, history) se reemplazan por sus equivalentes de Lucide.
 
 ### Decisiones de implementación que conviene validar en Figma
 

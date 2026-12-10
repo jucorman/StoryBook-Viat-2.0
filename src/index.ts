@@ -46,3 +46,7 @@ export { GrupoDeEquipos, type GrupoDeEquiposProps } from './components/PanelEqui
 export { PanelEventos, type PanelEventosProps, type EventoEnCurso } from './components/PanelEventos/PanelEventos';
 export { PanelTurno, type PanelTurnoProps, type NotaTurno } from './components/PanelTurno/PanelTurno';
 export { PanelHistorial, periodosHistorial, type PanelHistorialProps, type RegistroHistorial, type FiltroHistorial, type PeriodoHistorial } from './components/PanelHistorial/PanelHistorial';
+export { PanelVistaGeneral, type PanelVistaGeneralProps, type ConteoEstados, type ItemAtencion, type Restriccion, type EstadoLinea, type TipoDeEquipo } from './components/VistaGeneral/PanelVistaGeneral';
+export { VistaGeneralExpandida, type VistaGeneralExpandidaProps } from './components/VistaGeneral/VistaGeneralExpandida';
+export { TarjetaDeEstado, FilaDeCambio, FilaColapsable, FilaDeBarra, MatrizSectorEstado, type CambioDeEstado, type SectorResumen } from './components/VistaGeneral/piezas';
+export { BandaModoHistorico, MarcoModoHistorico, SelectorDeMomento, type AtajoMomento } from './components/ModoHistorico/ModoHistorico';

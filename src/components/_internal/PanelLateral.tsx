@@ -7,13 +7,15 @@ export interface PanelLateralProps {
   titulo: string;
   subtitulo?: ReactNode;
   onCerrar?: () => void;
+  /** Acción extra en el encabezado (p. ej. expandir la Vista general). */
+  accion?: ReactNode;
   cargando?: boolean;
   children: ReactNode;
   className?: string;
 }
 
 /** Estructura común de los paneles del menú lateral: 320px, encabezado con ✕ y contenido con scroll. */
-export function PanelLateral({ titulo, subtitulo, onCerrar, cargando, children, className }: PanelLateralProps) {
+export function PanelLateral({ titulo, subtitulo, onCerrar, accion, cargando, children, className }: PanelLateralProps) {
   const tituloId = useId();
   return (
     <aside className={[styles.panel, className].filter(Boolean).join(' ')} aria-labelledby={tituloId} aria-busy={cargando || undefined}>
@@ -22,6 +24,7 @@ export function PanelLateral({ titulo, subtitulo, onCerrar, cargando, children, 
           <h2 id={tituloId} className={styles.titulo}>{titulo}</h2>
           {subtitulo && <p className={styles.subtitulo}>{subtitulo}</p>}
         </div>
+        {accion}
         {onCerrar && <IconButton icon={X} label={`Cerrar panel ${titulo}`} onClick={onCerrar} />}
       </header>
       {children}
