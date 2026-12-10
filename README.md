@@ -51,7 +51,8 @@ src/docs/                    ← helpers de documentación
   - ✅ Modal, Menú lateral (con Rail Item) y Topbar (con Chip Nivel provisorio).
   - ✅ Perfil (Avatar + Menú de perfil) y Panel Equipos (con Grupo de equipos y estado Cargando).
   - ✅ Panel Eventos y Panel Turno.
-  - ⏳ Paneles Historial y Vista general, y Modo histórico.
+  - ✅ Panel Historial.
+  - ⏳ Vista general y Modo histórico.
 
 ### Decisiones de implementación que conviene validar en Figma
 
@@ -79,3 +80,5 @@ src/docs/                    ← helpers de documentación
 - **Paneles · estructura común**: Equipos, Eventos y Turno comparten `_internal/PanelLateral` (320px, encabezado con ✕, scroll).
 - **Fila de evento · Mantención de línea**: muestra → en vez de ⠿, porque abre su formulario en lugar de arrastrarse (así aparece en Panel Eventos).
 - **Panel Eventos · orden**: se siguió la variante del component set (Nuevo evento arriba, En curso abajo), aunque la descripción dice «En curso arriba».
+- **Fila de actividad**: el estado se muestra como punto de 12px (como en Panel Historial) y la fila puede ser clicable (`onClick`), porque en Historial el clic centra el mapa.
+- **Panel Historial · filtros**: la pestaña Equipos muestra los cambios de estado y movimientos, y Eventos solo los eventos. El período cambia el texto del Select; los datos los entrega quien usa el panel.

@@ -48,3 +48,23 @@
   font-size: var(--typography-size-2xs);
   line-height: var(--typography-line-height-snug);
 }
+
+/* Variante clicable (Historial): el clic centra el mapa */
+.item { list-style: none; }
+
+.boton {
+  width: 100%;
+  border: 0;
+  border-radius: var(--radius-sm);
+  background: transparent;
+  color: inherit;
+  text-align: left;
+  cursor: pointer;
+}
+
+.boton:hover { background: var(--color-card-bg-hover); }
+
+.boton:focus-visible {
+  outline: 2px solid var(--color-focus-ring);
+  outline-offset: -2px;
+}

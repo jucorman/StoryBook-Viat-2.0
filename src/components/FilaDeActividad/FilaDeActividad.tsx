@@ -14,6 +14,10 @@ export interface FilaDeActividadProps {
   detalle?: ReactNode;
   /** Hora en formato HH:MM. */
   hora: string;
+  /** Si se pasa, la fila es un botón (p. ej. en Historial, centra el mapa en el equipo o evento). */
+  onClick?: () => void;
+  /** Nombre accesible del botón, p. ej. «Ver Jumbo 09 en el mapa». */
+  'aria-label'?: string;
   className?: string;
 }
 
@@ -22,17 +26,26 @@ export interface FilaDeActividadProps {
  * un evento usa el ícono de su tipo con el color de su categoría. Hora a la derecha en mono.
  * Figma: `Fila de actividad` (1447:28).
  */
-export function FilaDeActividad({ estado, evento, texto, detalle, hora, className }: FilaDeActividadProps) {
-  return (
-    <li className={[styles.fila, className].filter(Boolean).join(' ')}>
+export function FilaDeActividad({ estado, evento, texto, detalle, hora, onClick, className, ...rest }: FilaDeActividadProps) {
+  const contenido = (
+    <>
       <span className={`${styles.icono} ${evento ? styles[tiposDeEvento[evento].categoria] : ''}`}>
-        {evento ? <IconoEvento tipo={evento} size={16} /> : <IndicadorDeEstado estado={estado ?? 'sin-posicionar'} size={16} />}
+        {evento ? <IconoEvento tipo={evento} size={16} /> : <IndicadorDeEstado estado={estado ?? 'sin-posicionar'} size={12} />}
       </span>
       <span className={styles.textos}>
         <span className={styles.texto}>{texto}</span>
         {detalle && <span className={styles.detalle}>{detalle}</span>}
       </span>
       <time className={styles.hora}>{hora}</time>
+    </>
+  );
+  const clases = [styles.fila, className].filter(Boolean).join(' ');
+  if (!onClick) return <li className={clases}>{contenido}</li>;
+  return (
+    <li className={styles.item}>
+      <button type="button" className={`${clases} ${styles.boton}`} onClick={onClick} aria-label={rest['aria-label']}>
+        {contenido}
+      </button>
     </li>
   );
 }

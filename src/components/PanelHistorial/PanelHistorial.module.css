@@ -1,0 +1,99 @@
+/* Figma · Panel Historial (1532:455) */
+
+/* «Ver el mapa a otra hora» → Línea de tiempo */
+.otraHora {
+  display: flex;
+  align-items: center;
+  gap: var(--spacing-sm);
+  width: 100%;
+  padding: 10px var(--spacing-md);
+  border: 1px solid var(--color-border-default);
+  border-radius: var(--radius-md);
+  background: transparent;
+  color: var(--color-icon-default);
+  text-align: left;
+  cursor: pointer;
+  flex-shrink: 0;
+}
+
+.otraHora:hover { background: var(--color-card-bg-hover); }
+
+.otraHora:focus-visible {
+  outline: none;
+  border-color: var(--color-focus-ring);
+  box-shadow: 0 0 0 1px var(--color-focus-ring);
+}
+
+.otraHoraTextos {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  min-width: 0;
+}
+
+.otraHoraTitulo {
+  color: var(--color-text-primary);
+  font: var(--typography-weight-medium) var(--typography-size-xs) / var(--typography-line-height-relaxed) var(--typography-family-body);
+}
+
+.otraHoraAyuda {
+  color: var(--color-text-secundary);
+  font: var(--typography-weight-regular) var(--typography-size-2xs) / var(--typography-line-height-snug) var(--typography-family-body);
+}
+
+/* Pestañas a lo ancho: tres partes iguales */
+.tabs [role='tablist'] { display: flex; }
+.tabs [role='tab'] { flex: 1; }
+
+/* Filtro por equipo */
+.filtroActivo {
+  display: flex;
+  align-items: center;
+  gap: var(--spacing-sm);
+}
+
+.chip {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--spacing-xs);
+  padding: 2px var(--spacing-xs) 2px var(--spacing-sm);
+  border-radius: 4px;
+  background: var(--color-etiquetas-bg-neutral);
+  color: var(--color-text-primary);
+  font: var(--typography-weight-medium) var(--typography-size-2xs) / 16px var(--typography-family-body);
+}
+
+.quitar {
+  display: inline-flex;
+  padding: 0;
+  border: 0;
+  border-radius: 2px;
+  background: transparent;
+  color: inherit;
+  cursor: pointer;
+}
+
+.quitar:focus-visible { outline: 2px solid var(--color-focus-ring); }
+
+/* Lista agrupada por hora */
+.lista {
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-md);
+}
+
+.grupo {
+  display: flex;
+  flex-direction: column;
+}
+
+.hora {
+  margin: 0;
+  color: var(--color-text-secundary);
+  font: var(--typography-weight-bold) var(--typography-size-2xs) / 14px var(--typography-family-heading);
+}
+
+.filas {
+  margin: 0;
+  padding: 0;
+}

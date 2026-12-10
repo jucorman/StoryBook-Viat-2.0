@@ -45,3 +45,4 @@ export { PanelEquipos, fasePorDefecto, type PanelEquiposProps, type EquipoPanel,
 export { GrupoDeEquipos, type GrupoDeEquiposProps } from './components/PanelEquipos/GrupoDeEquipos';
 export { PanelEventos, type PanelEventosProps, type EventoEnCurso } from './components/PanelEventos/PanelEventos';
 export { PanelTurno, type PanelTurnoProps, type NotaTurno } from './components/PanelTurno/PanelTurno';
+export { PanelHistorial, periodosHistorial, type PanelHistorialProps, type RegistroHistorial, type FiltroHistorial, type PeriodoHistorial } from './components/PanelHistorial/PanelHistorial';
