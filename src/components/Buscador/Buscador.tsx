@@ -102,6 +102,7 @@ export function Buscador({
       e.preventDefault();
       elegir(planos[active]);
     } else if (e.key === 'Escape') {
+      if (open || query) e.preventDefault();
       if (open) setOpen(false);
       else if (query) limpiar();
     }

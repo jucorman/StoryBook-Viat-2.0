@@ -1,0 +1,89 @@
+/* Figma · menu lateral (790:2719) y WF/Rail Item (600:18) */
+.menu {
+  width: 72px;
+  height: 100%;
+  padding-top: var(--spacing-md);
+  background: var(--color-background-surface);
+  border-right: 1px solid var(--color-border-default);
+  box-sizing: border-box;
+}
+
+.lista {
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-xs);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.item {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: var(--spacing-xs);
+  width: 72px;
+  height: 64px;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: var(--color-text-primary);
+  cursor: pointer;
+  transition: background-color var(--motion-duration-fast) var(--motion-easing-standard);
+}
+
+.label {
+  font: var(--typography-weight-medium) var(--typography-size-2xs) / var(--typography-line-height-snug) var(--typography-family-body);
+  letter-spacing: 0.2px;
+}
+
+.item:hover,
+.item[data-state='hover'] {
+  background: var(--color-card-bg-hover);
+}
+
+/* Anillo de foco 68×60, radio 8, dentro del ítem */
+.item:focus-visible,
+.item[data-state='focus'] {
+  outline: none;
+}
+
+.item:focus-visible::after,
+.item[data-state='focus']::after {
+  content: '';
+  position: absolute;
+  inset: 2px;
+  border: 2px solid var(--color-focus-ring);
+  border-radius: var(--radius-md);
+  pointer-events: none;
+}
+
+/* Activo: fondo naranja suave, barra de 3×40 a la izquierda y texto naranja */
+.activo {
+  background: color-mix(in srgb, var(--color-accent-orange) 12%, transparent);
+  color: var(--color-accent-orange);
+}
+
+.activo::before {
+  content: '';
+  position: absolute;
+  left: 0;
+  top: 12px;
+  width: 3px;
+  height: 40px;
+  border-radius: 0 2px 2px 0;
+  background: var(--color-accent-orange);
+}
+
+.activo:hover,
+.activo[data-state='hover'] {
+  background: color-mix(in srgb, var(--color-accent-orange) 20%, transparent);
+}
+
+.item:disabled {
+  color: var(--button-tertiary-text-disabled);
+  cursor: not-allowed;
+  background: transparent;
+}

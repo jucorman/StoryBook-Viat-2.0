@@ -36,3 +36,7 @@ export { FilaDeActividad, type FilaDeActividadProps } from './components/FilaDeA
 export { TarjetaDeEvento, type TarjetaDeEventoProps } from './components/TarjetaDeEvento/TarjetaDeEvento';
 export { TarjetaDeNota, type TarjetaDeNotaProps, type EstadoNota } from './components/TarjetaDeNota/TarjetaDeNota';
 export { NuevaNota, type NuevaNotaProps } from './components/NuevaNota/NuevaNota';
+export { Modal, type ModalProps, type ModalTipo, type ModalTamano } from './components/Modal/Modal';
+export { MenuLateral, RailItem, itemsMenuVIAT, type MenuLateralProps, type RailItemProps, type ItemMenu } from './components/MenuLateral/MenuLateral';
+export { Topbar, type TopbarProps } from './components/Topbar/Topbar';
+export { ChipNivel, type ChipNivelProps, type SectorOpcion } from './components/Topbar/ChipNivel';
