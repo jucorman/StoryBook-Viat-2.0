@@ -40,11 +40,12 @@ src/docs/                    ← helpers de documentación
 
 ## Estado
 
-- ✅ Fase 1 — Foundations + átomos: Button, Icon Button, Badge, Toggle, Checkbox, Tooltip, Enlace.
+- ✅ Fase 1 — Foundations + átomos: Button, Icon Button, Badge, Toggle, Checkbox, Tooltip, Enlace, Ícono de equipo.
 - 🟡 Fase 2 — Moléculas:
   - ✅ Text Input, Textarea, Tabs, Paginación, Date Time Picker, Stepper, Aviso, Leyenda de estados y Fila de resultado.
   - ✅ Popover (base), Encabezado de evento y Riel de zanjas (con Tirador).
-  - ⏳ Popover · Equipo (propuesta por validar en Figma), filas y tarjetas (equipo, evento, actividad, nota)…
+  - ✅ Fila de equipo, Fila de evento, Fila de actividad, Tarjeta de evento, Tarjeta de nota y Nueva nota.
+  - ⏳ Popover · Equipo (propuesta por validar en Figma).
 - 🟡 Fase 3 — Organismos:
   - ✅ Select, Buscador, Popover · Tramo, Popover · Acopio, Popover · Elegir estado (con Opción de estado) y Control de capas.
   - ⏳ Modal, Menú lateral, Topbar, Perfil y Paneles.
@@ -59,3 +60,6 @@ src/docs/                    ← helpers de documentación
 - **Ícono Dinamita** (Reducción secundaria): es un SVG propio de Figma con el color fijo en el trazo; en código se usa como máscara CSS para que tome el color del token.
 - **Popover · Tramo**: en la exportación de Figma el riel no aparece dentro del popover, pero la descripción dice que es el control principal; en código se incluye.
 - **Stepper**: al hacer clic en − / + ya no aparece el anillo de foco (solo con teclado en el valor); antes quedaba marcado después de cada clic.
+- **Íconos de equipo**: los SVG exportados de Figma traían el fondo del lienzo y el borde punteado del component set; se quitaron. En la Fila de equipo, el Indicador de estado de 12 px es solo un punto de color (los símbolos aparecen desde 16 px).
+- **Tarjeta de nota · Fijada**: la descripción de Figma dice «borde ámbar», pero el componente usa `color/event/maintenance-accent` (azul). En código se sigue el componente.
+- **Fila de equipo**: Figma no muestra dónde va «Cambiar operador» ni el Punto de notificación en una variante visible. En código, el enlace va bajo el detalle y el punto a la derecha.

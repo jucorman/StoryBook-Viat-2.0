@@ -28,3 +28,11 @@ export { PopoverAcopio, type PopoverAcopioProps, type MovimientoAcopio } from '.
 export { PopoverElegirEstado, type PopoverElegirEstadoProps, type EleccionEstado } from './components/PopoverElegirEstado/PopoverElegirEstado';
 export { OpcionDeEstado, type OpcionDeEstadoProps } from './components/PopoverElegirEstado/OpcionDeEstado';
 export { ControlDeCapas, type ControlDeCapasProps, type GrupoDeCapas, type Capa } from './components/ControlDeCapas/ControlDeCapas';
+export { IconoEquipo, nombresDeEquipo, type IconoEquipoProps, type TipoEquipo } from './components/IconoEquipo/IconoEquipo';
+export { IconoEvento, type CategoriaEvento } from './components/EncabezadoDeEvento/EncabezadoDeEvento';
+export { FilaDeEquipo, type FilaDeEquipoProps } from './components/FilaDeEquipo/FilaDeEquipo';
+export { FilaDeEvento, type FilaDeEventoProps } from './components/FilaDeEvento/FilaDeEvento';
+export { FilaDeActividad, type FilaDeActividadProps } from './components/FilaDeActividad/FilaDeActividad';
+export { TarjetaDeEvento, type TarjetaDeEventoProps } from './components/TarjetaDeEvento/TarjetaDeEvento';
+export { TarjetaDeNota, type TarjetaDeNotaProps, type EstadoNota } from './components/TarjetaDeNota/TarjetaDeNota';
+export { NuevaNota, type NuevaNotaProps } from './components/NuevaNota/NuevaNota';

@@ -1,0 +1,113 @@
+/* Figma · Fila de equipo (1065:95) */
+.fila {
+  display: flex;
+  align-items: center;
+  gap: var(--spacing-xs);
+  width: 100%;
+  min-height: 46px;
+  padding: var(--spacing-xs);
+  border: 1.5px solid transparent;
+  border-radius: var(--radius-sm);
+  background: transparent;
+  color: var(--color-text-primary);
+  text-align: left;
+  cursor: pointer;
+  transition: background-color var(--motion-duration-fast) var(--motion-easing-standard);
+}
+
+.arrastrable {
+  cursor: grab;
+}
+
+.arrastrable:active {
+  cursor: grabbing;
+}
+
+.fila:hover,
+.fila[data-state='hover'],
+.activa {
+  background: var(--color-card-bg-hover);
+}
+
+.activa {
+  border-color: var(--color-focus-ring);
+}
+
+.fila:focus-visible {
+  outline: 2px solid var(--color-focus-ring);
+  outline-offset: 1px;
+}
+
+.textos {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  align-items: flex-start;
+  min-width: 0;
+  padding-left: var(--spacing-xs);
+  font-family: var(--typography-family-body);
+}
+
+.nombre {
+  font-weight: var(--typography-weight-medium);
+  font-size: var(--typography-size-xs);
+  line-height: var(--typography-line-height-relaxed);
+}
+
+.detalle,
+.sector {
+  color: var(--color-text-secundary);
+  font-family: var(--typography-family-body);
+  font-size: var(--typography-size-2xs);
+  line-height: var(--typography-line-height-snug);
+}
+
+.sector {
+  flex-shrink: 0;
+  padding: 0 var(--spacing-xs);
+}
+
+.textos .cambiar {
+  margin: 2px 0 0 -6px;
+  font-size: var(--typography-size-2xs);
+  line-height: var(--typography-line-height-snug);
+}
+
+.arrastre {
+  flex-shrink: 0;
+  margin-right: var(--spacing-xs);
+  color: var(--color-icon-subtle);
+}
+
+/* Punto de notificación · Normal = novedades (oscuro con número); Alerta = fuera de servicio (rojo, pulsa) */
+.notificacion {
+  display: inline-grid;
+  flex-shrink: 0;
+  place-items: center;
+  min-width: 22px;
+  height: 22px;
+  padding: 0 5px;
+  border: 2px solid var(--color-icon-inverse);
+  border-radius: var(--radius-full);
+  background: var(--color-background-inverse);
+  color: var(--color-text-inverse);
+  font-family: var(--typography-family-body);
+  font-weight: var(--typography-weight-bold);
+  font-size: var(--typography-size-2xs);
+  line-height: 1;
+}
+
+.alerta {
+  background: var(--color-marker-danger);
+  animation: pulso 1.6s var(--motion-easing-standard) infinite;
+}
+
+@keyframes pulso {
+  0% { box-shadow: 0 0 0 0 color-mix(in srgb, var(--color-marker-danger) 55%, transparent); }
+  70% { box-shadow: 0 0 0 8px transparent; }
+  100% { box-shadow: 0 0 0 0 transparent; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .alerta { animation: none; }
+}

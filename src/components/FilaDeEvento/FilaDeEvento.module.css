@@ -1,0 +1,54 @@
+/* Figma · Fila de evento (876:4361) */
+.fila {
+  display: flex;
+  align-items: center;
+  gap: var(--spacing-md);
+  width: 100%;
+  min-height: 48px;
+  padding: 6.5px; /* 8 − borde 1.5 */
+  border: 1.5px solid transparent;
+  border-radius: var(--radius-sm);
+  background: transparent;
+  color: var(--color-text-primary);
+  text-align: left;
+  cursor: pointer;
+  transition: background-color var(--motion-duration-fast) var(--motion-easing-standard);
+}
+
+.fila:hover,
+.fila[data-state='hover'],
+.fila[data-state='focus'],
+.fila:focus-visible {
+  background: var(--color-card-bg-hover);
+}
+
+.fila:focus-visible,
+.fila[data-state='focus'] {
+  outline: none;
+  border-color: var(--color-focus-ring);
+}
+
+.icono {
+  display: grid;
+  flex-shrink: 0;
+  place-items: center;
+  width: 32px;
+  height: 32px;
+  border-radius: var(--radius-full);
+}
+
+.restriction { background: var(--color-event-restriction-bg); color: var(--color-event-restriction); }
+.activity { background: var(--color-event-activity-bg); color: var(--color-icon-default); }
+.maintenance { background: var(--color-event-maintenance-bg); color: var(--color-event-maintenance-icon); }
+
+.nombre {
+  flex: 1;
+  font-family: var(--typography-family-body);
+  font-size: var(--typography-size-xs);
+  line-height: var(--typography-line-height-relaxed);
+}
+
+.arrastre {
+  flex-shrink: 0;
+  color: var(--color-icon-subtle);
+}

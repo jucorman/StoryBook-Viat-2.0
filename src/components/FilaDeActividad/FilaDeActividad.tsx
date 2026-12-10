@@ -1,0 +1,38 @@
+import type { ReactNode } from 'react';
+import { IndicadorDeEstado, type EstadoEquipo } from '../Buscador/IndicadorDeEstado';
+import { IconoEvento, tiposDeEvento, type TipoEvento } from '../EncabezadoDeEvento/EncabezadoDeEvento';
+import styles from './FilaDeActividad.module.css';
+
+export interface FilaDeActividadProps {
+  /** Cambio de estado: muestra el Indicador de estado. */
+  estado?: EstadoEquipo;
+  /** Evento: muestra el ícono del tipo con el color de su categoría (tiene prioridad sobre `estado`). */
+  evento?: TipoEvento;
+  /** Qué pasó, p. ej. «Jumbo 09 quedó Estacionado». */
+  texto: ReactNode;
+  /** Dónde y quién, p. ej. «Calle 14 · por J. Soto». */
+  detalle?: ReactNode;
+  /** Hora en formato HH:MM. */
+  hora: string;
+  className?: string;
+}
+
+/**
+ * Una línea de «Actividad del turno». Un cambio de estado usa el Indicador de estado;
+ * un evento usa el ícono de su tipo con el color de su categoría. Hora a la derecha en mono.
+ * Figma: `Fila de actividad` (1447:28).
+ */
+export function FilaDeActividad({ estado, evento, texto, detalle, hora, className }: FilaDeActividadProps) {
+  return (
+    <li className={[styles.fila, className].filter(Boolean).join(' ')}>
+      <span className={`${styles.icono} ${evento ? styles[tiposDeEvento[evento].categoria] : ''}`}>
+        {evento ? <IconoEvento tipo={evento} size={16} /> : <IndicadorDeEstado estado={estado ?? 'sin-posicionar'} size={16} />}
+      </span>
+      <span className={styles.textos}>
+        <span className={styles.texto}>{texto}</span>
+        {detalle && <span className={styles.detalle}>{detalle}</span>}
+      </span>
+      <time className={styles.hora}>{hora}</time>
+    </li>
+  );
+}

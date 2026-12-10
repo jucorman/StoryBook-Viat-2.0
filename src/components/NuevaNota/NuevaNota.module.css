@@ -1,0 +1,32 @@
+/* Figma · Nueva nota (1447:95) */
+.nuevaNota {
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-sm);
+}
+
+.acciones {
+  display: flex;
+  align-items: center;
+  gap: var(--spacing-sm);
+}
+
+.etiqueta {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  font-family: var(--typography-family-body);
+}
+
+.fijar {
+  color: var(--color-text-primary);
+  font-weight: var(--typography-weight-medium);
+  font-size: var(--typography-size-xs);
+  line-height: var(--typography-line-height-relaxed);
+}
+
+.ayuda {
+  color: var(--color-text-secundary);
+  font-size: var(--typography-size-2xs);
+  line-height: var(--typography-line-height-snug);
+}

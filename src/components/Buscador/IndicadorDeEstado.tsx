@@ -12,10 +12,18 @@ const color: Record<EstadoEquipo, string> = {
 /**
  * Estado de un equipo con color + símbolo (WCAG 1.4.1: no depende solo del color).
  * Operativo ✓, Estacionado ‖, Fuera de servicio ×, Sin posicionar círculo punteado.
- * Figma: `Indicador de estado` (829:278). Mínimo 16px.
+ * Figma: `Indicador de estado` (829:278). Con símbolo desde 16px; en 12px (Fila de equipo)
+ * es solo un punto de color, porque el estado ya se repite en el color del ícono de equipo.
  */
 export function IndicadorDeEstado({ estado, size = 20 }: { estado: EstadoEquipo; size?: number }) {
   const glyph = 'var(--neutral-0)';
+  if (size < 16) {
+    return (
+      <svg width={size} height={size} viewBox="0 0 12 12" aria-hidden="true" style={{ flexShrink: 0 }}>
+        <circle cx="6" cy="6" r="4" fill={color[estado]} />
+      </svg>
+    );
+  }
   return (
     <svg width={size} height={size} viewBox="0 0 20 20" aria-hidden="true" style={{ flexShrink: 0 }}>
       {estado === 'sin-posicionar' ? (

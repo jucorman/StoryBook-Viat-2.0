@@ -13,7 +13,8 @@ export type TipoEvento =
   | 'acopio'
   | 'mantencion-de-linea';
 
-type Categoria = 'restriction' | 'activity' | 'maintenance';
+export type CategoriaEvento = 'restriction' | 'activity' | 'maintenance';
+type Categoria = CategoriaEvento;
 
 /** Ícono propio «dinamita» (Lucide no tiene uno). Usa el SVG de Figma como máscara para heredar el color. */
 function Dinamita({ size = 20 }: { size?: number }) {
@@ -21,11 +22,13 @@ function Dinamita({ size = 20 }: { size?: number }) {
     <span
       aria-hidden="true"
       style={{
+        display: 'inline-block',
+        flexShrink: 0,
         width: size,
         height: size,
         backgroundColor: 'currentColor',
-        mask: `url(${dinamita}) center / contain no-repeat`,
-        WebkitMask: `url(${dinamita}) center / contain no-repeat`,
+        mask: `url("${dinamita}") center / contain no-repeat`,
+        WebkitMask: `url("${dinamita}") center / contain no-repeat`,
       }}
     />
   );
@@ -40,6 +43,12 @@ export const tiposDeEvento: Record<TipoEvento, { titulo: string; categoria: Cate
   acopio: { titulo: 'Acopio', categoria: 'activity', icono: Mountain },
   'mantencion-de-linea': { titulo: 'Mantención de línea', categoria: 'maintenance', icono: Wrench },
 };
+
+/** Ícono del tipo de evento (Lucide o el glifo propio «dinamita»). Hereda `currentColor`. */
+export function IconoEvento({ tipo, size = 20 }: { tipo: TipoEvento; size?: number }) {
+  const Icono = tiposDeEvento[tipo].icono;
+  return Icono === Dinamita ? <Dinamita size={size} /> : <Icono size={size} strokeWidth={1.5} absoluteStrokeWidth aria-hidden="true" />;
+}
 
 export interface EncabezadoDeEventoProps {
   tipo: TipoEvento;
@@ -58,11 +67,11 @@ export interface EncabezadoDeEventoProps {
  * Figma: `Encabezado de evento` (1396:238).
  */
 export function EncabezadoDeEvento({ tipo, subtitulo, onClose, tituloId, className }: EncabezadoDeEventoProps) {
-  const { titulo, categoria, icono: Icono } = tiposDeEvento[tipo];
+  const { titulo, categoria } = tiposDeEvento[tipo];
   return (
     <div className={[styles.encabezado, className].filter(Boolean).join(' ')}>
       <span className={`${styles.icono} ${styles[categoria]}`}>
-        {Icono === Dinamita ? <Dinamita /> : <Icono size={20} strokeWidth={1.5} absoluteStrokeWidth aria-hidden="true" />}
+        <IconoEvento tipo={tipo} />
       </span>
       <div className={styles.titulos}>
         <p id={tituloId} className={styles.titulo}>{titulo}</p>

@@ -1,0 +1,87 @@
+/* Figma · Tarjeta de evento (1235:465) */
+.tarjeta {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: var(--spacing-sm);
+  width: 100%;
+  min-height: 64px;
+  padding: 10px var(--spacing-sm) 10px 14px;
+  overflow: hidden;
+  border: 1px solid var(--color-border-default);
+  border-radius: var(--radius-md);
+  background: var(--color-background-surface);
+  color: var(--color-text-primary);
+  text-align: left;
+  cursor: pointer;
+  transition: background-color var(--motion-duration-fast) var(--motion-easing-standard);
+}
+
+/* Barra de acento = impacto */
+.tarjeta::before {
+  content: '';
+  position: absolute;
+  inset: 0 auto 0 0;
+  width: 4px;
+  background: var(--_acento);
+}
+
+.restriction { --_acento: var(--color-event-restriction); --_icono: var(--color-event-restriction); }
+.activity { --_acento: var(--color-event-activity); --_icono: var(--color-icon-default); }
+.maintenance { --_acento: var(--color-event-maintenance-accent); --_icono: var(--color-event-maintenance-icon); }
+
+.tarjeta:hover,
+.tarjeta[data-state='hover'] {
+  background: var(--color-card-bg-hover);
+}
+
+.tarjeta:focus-visible,
+.tarjeta[data-state='focus'] {
+  outline: none;
+  border-color: var(--color-focus-ring);
+  box-shadow: inset 0 0 0 1px var(--color-focus-ring);
+}
+
+.textos {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  gap: 2px;
+  min-width: 0;
+  font-family: var(--typography-family-body);
+}
+
+.titulo {
+  display: flex;
+  align-items: center;
+  gap: var(--spacing-sm);
+  font-weight: var(--typography-weight-medium);
+  font-size: var(--typography-size-xs);
+  line-height: var(--typography-line-height-relaxed);
+}
+
+.icono {
+  display: flex;
+  color: var(--_icono);
+}
+
+.detalle {
+  padding-left: var(--spacing-xl); /* alinea con el texto, después del ícono */
+  color: var(--color-text-secundary);
+  font-size: var(--typography-size-2xs);
+  line-height: var(--typography-line-height-snug);
+  white-space: pre-line;
+}
+
+.dato {
+  flex-shrink: 0;
+  color: var(--color-text-secundary);
+  font-family: var(--typography-family-mono);
+  font-size: var(--typography-size-2xs);
+  line-height: var(--typography-line-height-snug);
+}
+
+.abrir {
+  flex-shrink: 0;
+  color: var(--color-icon-default);
+}
