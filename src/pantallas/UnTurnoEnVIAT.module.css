@@ -1,0 +1,22 @@
+/* Figma · Demo · Un turno en VIAT (1621:10): 1600×1000, Topbar 64 + cuerpo */
+.pantalla { display: flex; flex-direction: column; height: 100vh; min-height: 640px; overflow: hidden; background: var(--color-background-canvas); font-family: var(--typography-family-body); }
+.cuerpo { position: relative; display: flex; flex: 1; min-height: 0; }
+.rail { position: relative; display: flex; flex-shrink: 0; }
+.avisoTurno { position: absolute; top: 146px; left: 44px; width: 8px; height: 8px; border-radius: 50%; background: var(--color-icon-brand); pointer-events: none; }
+.panel { display: flex; flex-shrink: 0; min-height: 0; overflow: hidden; }
+.mapa { position: relative; flex: 1; min-width: 0; }
+.mapa > :first-child { height: 100%; }
+.zonas { position: absolute; top: 8px; left: 12px; right: 12px; display: flex; gap: 12px; align-items: flex-start; pointer-events: none; }
+.zonas > * { pointer-events: auto; }
+.grillaZonas { display: grid; grid-template-columns: repeat(3, 140px); gap: 4px; margin-left: auto; }
+.grillaZonas > * { width: 140px; }
+.leyenda { position: absolute; top: 132px; right: 12px; pointer-events: auto; }
+.capas { position: absolute; right: 16px; bottom: 72px; pointer-events: auto; }
+.popover { position: absolute; z-index: 20; }
+.selector { position: absolute; top: 72px; left: calc(50% - 170px); z-index: 20; }
+.marcadorActivo { outline: 3px solid var(--color-icon-brand); outline-offset: 2px; border-radius: 32px; }
+.pista {
+  position: absolute; right: 20px; bottom: 16px; z-index: 30; display: flex; gap: 12px; align-items: center; padding: 8px 14px; border-radius: var(--radius-md);
+  background: var(--color-background-inverse); color: var(--color-text-inverse); font-size: var(--typography-size-xs); box-shadow: var(--elevation-popover);
+}
+.pista strong { font-weight: var(--typography-weight-medium); }

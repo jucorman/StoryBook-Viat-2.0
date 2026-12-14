@@ -19,7 +19,7 @@ export interface MapaProps {
   defaultZoom?: number;
   /** Solo lectura (modo histórico): sin arrastre ni selección. */
   soloLectura?: boolean;
-  alto?: number;
+  alto?: number | string;
   /** Etiqueta accesible del mapa. */
   label?: string;
 }
