@@ -55,8 +55,8 @@ src/docs/                    ← helpers de documentación
   - ✅ Panel Vista general (320px) y Vista general expandida (pantalla completa), con Tarjeta de estado, Fila de cambio, Fila colapsable, Fila de barra y Matriz sector × estado.
   - ✅ Modo histórico: Banda, marco del mapa (borde inverso 3px) y Selector de momento.
 
-### Pantallas
-- ✅ Pantallas/Un turno en VIAT (Figma 1621:10): Topbar + Menú lateral + paneles + mapa, interactiva y con pista del recorrido (turno → puesta en marcha → bloqueo → seguimiento → historial → entrega). Arrastrar al mapa suelta el equipo o el evento en un punto fijo de demostración (Calle 11 / Calle 7).
+### Ejemplos de uso
+- ✅ Ejemplos de uso/Pantalla principal (Figma «Demo · Un turno en VIAT», 1621:10): Topbar + Menú lateral + panel + mapa conectados con datos de ejemplo, para ver los componentes trabajando juntos. No es la app ni un recorrido guiado. Arrastrar al mapa suelta el equipo o evento en un punto fijo (Calle 11 / Calle 7).
 
 ### Átomos del mapa, Marcadores y Taller
 - ✅ Átomos propios: Tirador, Line Status Indicator y Scrollbar (cada uno en su carpeta y su página de Storybook).

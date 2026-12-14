@@ -15,8 +15,3 @@
 .popover { position: absolute; z-index: 20; }
 .selector { position: absolute; top: 72px; left: calc(50% - 170px); z-index: 20; }
 .marcadorActivo { outline: 3px solid var(--color-icon-brand); outline-offset: 2px; border-radius: 32px; }
-.pista {
-  position: absolute; right: 20px; bottom: 16px; z-index: 30; display: flex; gap: 12px; align-items: center; padding: 8px 14px; border-radius: var(--radius-md);
-  background: var(--color-background-inverse); color: var(--color-text-inverse); font-size: var(--typography-size-xs); box-shadow: var(--elevation-popover);
-}
-.pista strong { font-weight: var(--typography-weight-medium); }

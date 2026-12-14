@@ -95,19 +95,7 @@ const zonas = ['Chancado', 'Trasvasije', 'Hundimiento', 'Ventilación', 'M3', 'T
 const PUNTO_EQUIPO = { x: 470, y: 330, calle: 'Calle 11' };
 const PUNTO_BLOQUEO = { x: 610, y: 300, calle: 'Calle 7' };
 
-/* ───────────── Pasos del recorrido (pista) ───────────── */
-
 type Panel = 'equipos' | 'eventos' | 'turno' | 'resumen' | 'historial' | null;
-
-const pasos = [
-  { titulo: '1 · Inicio del turno', pista: 'Haz clic en «Turno» en el menú lateral' },
-  { titulo: '2 · Puesta en marcha', pista: 'Abre «Equipos» y arrastra Dumper 020 al mapa' },
-  { titulo: '3 · Durante el turno', pista: 'Registra un bloqueo: arrastra «Bloqueo» desde «Eventos»' },
-  { titulo: '4 · Seguimiento', pista: 'Abre «Resumen» y filtra Fuera de servicio' },
-  { titulo: '5 · Revisar lo que pasó', pista: 'En «Historial», elige «Ver el mapa a otra hora»' },
-  { titulo: '6 · Entregar el turno', pista: 'En «Turno», escribe una nota y fíjala con el candado' },
-  { titulo: 'Turno entregado', pista: 'Listo. Recorre la interfaz libremente' },
-];
 
 const formatearMomento = (v: string) => {
   const f = new Date(v);
@@ -118,19 +106,15 @@ const formatearMomento = (v: string) => {
 export interface UnTurnoEnVIATProps {
   /** Panel abierto al iniciar. */
   panelInicial?: Panel;
-  /** Muestra la pista del recorrido abajo a la derecha. */
-  conPista?: boolean;
 }
 
 /**
- * Pantalla completa del demo «Un turno en VIAT» (Figma: página 1621:10): Topbar + Menú lateral +
- * panel + mapa con marcadores, zonas fuera de calle, leyenda y capas. Todo es interactivo y la
- * pista guía el recorrido de un coordinador: recibir el turno, posicionar equipos, registrar un
- * bloqueo, hacer seguimiento, revisar el historial y entregar el turno.
+ * Ejemplo de uso: cómo se combinan los componentes del DS en la pantalla principal de VIAT
+ * (Figma: «Demo · Un turno en VIAT», 1621:10). Topbar + Menú lateral + panel + mapa con
+ * marcadores, zonas fuera de calle, leyenda y capas, conectados con estado de ejemplo.
  */
-export function UnTurnoEnVIAT({ panelInicial = null, conPista = true }: UnTurnoEnVIATProps) {
+export function UnTurnoEnVIAT({ panelInicial = null }: UnTurnoEnVIATProps) {
   const [panel, setPanel] = useState<Panel>(panelInicial);
-  const [paso, setPaso] = useState(0);
   const [flota, setFlota] = useState(flotaInicial);
   const [notas, setNotas] = useState(notasIniciales);
   const [eventos, setEventos] = useState(eventosIniciales);
@@ -144,7 +128,6 @@ export function UnTurnoEnVIAT({ panelInicial = null, conPista = true }: UnTurnoE
   const [activo, setActivo] = useState<string | null>(null);
   const [turnoNuevo, setTurnoNuevo] = useState(true);
 
-  const avanzar = (desde: number) => setPaso((p) => (p === desde ? p + 1 : p));
   const registrar = (r: Omit<RegistroHistorial, 'id' | 'hora'>) => setRegistros((rs) => [{ ...r, id: `r${rs.length + 1}`, hora: '14:3' + rs.length }, ...rs]);
 
   const conteo = useMemo(() => {
@@ -156,8 +139,7 @@ export function UnTurnoEnVIAT({ panelInicial = null, conPista = true }: UnTurnoE
   const abrirPanel = (id: string) => {
     const nuevo = (panel === id ? null : id) as Panel;
     setPanel(nuevo);
-    if (nuevo === 'turno') { setTurnoNuevo(false); avanzar(0); }
-    if (nuevo === 'equipos' && paso === 0) setPaso(1);
+    if (nuevo === 'turno') setTurnoNuevo(false);
   };
 
   /* Soltar un equipo sobre el mapa → Popover · Elegir estado */
@@ -172,7 +154,6 @@ export function UnTurnoEnVIAT({ panelInicial = null, conPista = true }: UnTurnoE
     registrar({ estado, equipo: soltado.nombre, texto: `${soltado.nombre} posicionado en ${PUNTO_EQUIPO.calle}`, detalle: 'por ti' });
     setActivo(soltado.id);
     setSoltado(null);
-    avanzar(1);
   };
 
   /* Soltar «Bloqueo por trabajos» → Popover · Tramo */
@@ -185,7 +166,6 @@ export function UnTurnoEnVIAT({ panelInicial = null, conPista = true }: UnTurnoE
     setEventos((es) => [{ id: `e${es.length + 10}`, tipo: 'bloqueo-por-trabajos', ubicacion: PUNTO_BLOQUEO.calle, detalle: `Tramo Z${a}–Z${b} · desde 14:3${es.length}`, dato: 'N41' }, ...es]);
     registrar({ evento: 'bloqueo-por-trabajos', texto: `Bloqueo creado en ${PUNTO_BLOQUEO.calle}`, detalle: `Tramo Z${a}–Z${b} · por ti` });
     setTramo(false);
-    avanzar(2);
   };
 
   const enMapa = flota.filter((e) => e.x !== undefined && (!filtro || e.estado === filtro));
@@ -241,7 +221,6 @@ export function UnTurnoEnVIAT({ panelInicial = null, conPista = true }: UnTurnoE
         permiso={momento ? 'solo-lectura' : 'coordinador'}
         onPublicar={({ texto, fijada }) => {
           setNotas((ns) => [{ id: `n${ns.length + 1}`, autor: 'J. Cortés', hora: '19:50', estado: fijada ? 'fijada' : 'reciente', pie: fijada ? undefined : 'Expira en 24 h', texto }, ...ns]);
-          if (fijada) avanzar(5);
         }}
         onAlternarFijada={(n) => setNotas((ns) => ns.map((x) => (x.id === n.id ? { ...x, estado: x.estado === 'fijada' ? 'reciente' : 'fijada' } : x)))}
         onCerrar={() => setPanel(null)}
@@ -253,7 +232,7 @@ export function UnTurnoEnVIAT({ panelInicial = null, conPista = true }: UnTurnoE
         subtitulo="Norte · Turno A · Actualizado 14:32"
         conteos={conteo}
         filtro={filtro}
-        onFiltrar={(e) => { setFiltro((f) => (f === e ? null : e)); if (e === 'fuera-de-servicio') avanzar(3); }}
+        onFiltrar={(e) => { setFiltro((f) => (f === e ? null : e)); }}
         atencion={d.atencionPanel}
         cambios={d.cambios.slice(0, 3)}
         totalCambios={5}
@@ -281,8 +260,6 @@ export function UnTurnoEnVIAT({ panelInicial = null, conPista = true }: UnTurnoE
     if (clase === 'equipo') soltarEquipo(id);
     if (clase === 'evento') soltarEvento(id as TipoEvento);
   };
-
-  const pasoActual = pasos[Math.min(paso, pasos.length - 1)];
 
   return (
     <div className={styles.pantalla}>
@@ -339,17 +316,11 @@ export function UnTurnoEnVIAT({ panelInicial = null, conPista = true }: UnTurnoE
                 min="2026-11-11T07:00"
                 max="2026-11-12T14:32"
                 onCancelar={() => setSelector(false)}
-                onVer={(v) => { setMomento(v); setSelector(false); avanzar(4); }}
+                onVer={(v) => { setMomento(v); setSelector(false); }}
               />
             </div>
           )}
 
-          {conPista && (
-            <div className={styles.pista} role="status" data-pista>
-              <strong>{pasoActual.titulo}</strong>
-              <span>→ {pasoActual.pista}</span>
-            </div>
-          )}
         </main>
       </div>
     </div>
