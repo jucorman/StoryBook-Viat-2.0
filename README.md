@@ -55,6 +55,12 @@ src/docs/                    ← helpers de documentación
   - ✅ Panel Vista general (320px) y Vista general expandida (pantalla completa), con Tarjeta de estado, Fila de cambio, Fila colapsable, Fila de barra y Matriz sector × estado.
   - ✅ Modo histórico: Banda, marco del mapa (borde inverso 3px) y Selector de momento.
 
+### Mapa (Tirador, Line Status Indicator, Scrollbar, Marker, Mapa, Lugar del mapa)
+- ✅ Átomos/Mapa: Tirador, Line Status Indicator (`IndicadorDeLinea`) y Scrollbar (`AreaDeScroll`, scroll nativo con la apariencia del DS).
+- ✅ Moléculas: Marcador de equipo (v2, chip/círculo, 4 tamaños), Grupo de marcadores, Marcador de evento, Lugar · Taller y Lugar · Zona de servicio.
+- ✅ Organismos/Mapa: plano del nivel de acarreo (SVG exportado de Figma) con elementos ubicados en coordenadas del plano.
+- Decisiones: el *Vehicle Marker* v1 (233:33) no se implementó porque lo reemplaza el Marcador de equipo v2. El fondo del círculo de estado usa los tokens `etiquetas/bg-*`. El plano es el de referencia del diseño; el real vendrá del GIS de la mina. El Riel de zanjas conserva su propio tirador con la misma apariencia. «Zonas de servicio · Grupo» (lista desplegable y ficha de equipo) queda para cuando se defina Popover · Equipo.
+
 ### Decisiones · Vista general y Modo histórico
 - La vista expandida de Figma también trae «Por tipo de equipo» y «Disponibilidad del turno» (gráfico hora a hora), pero quedan fuera del frame visible; no se implementaron.
 - La tarjeta activa (filtro del mapa) no tiene estado en Figma: se marca con borde de 2px en `text/primary`.
