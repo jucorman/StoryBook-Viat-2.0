@@ -1,0 +1,8 @@
+/* Figma · Scrollbar (1710:256054): 6px, pulgar redondeado */
+.scroll { overflow: auto; scrollbar-width: thin; scrollbar-color: var(--color-icon-subtle) transparent; }
+.scroll[data-direccion='vertical'] { overflow-x: hidden; }
+.scroll[data-direccion='horizontal'] { overflow-y: hidden; }
+.scroll:focus-visible { outline: 1.5px solid var(--color-focus-ring); outline-offset: 2px; }
+.scroll::-webkit-scrollbar { width: 6px; height: 6px; }
+.scroll::-webkit-scrollbar-track { background: transparent; }
+.scroll::-webkit-scrollbar-thumb { background: var(--color-icon-subtle); border-radius: 999px; }

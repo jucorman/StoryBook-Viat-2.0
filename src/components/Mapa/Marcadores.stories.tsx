@@ -1,6 +1,6 @@
 import type { Meta, StoryObj } from '@storybook/react';
 import { fn } from '@storybook/test';
-import { GrupoDeMarcadores, MarcadorDeEquipo, MarcadorDeEvento } from './Marcadores';
+import { GrupoDeMarcadores, MarcadorDeEquipo, MarcadorDeEvento, PuntoDeNotificacion } from './Marcadores';
 import type { TipoEquipo } from '../IconoEquipo/IconoEquipo';
 import type { EstadoEquipo } from '../Buscador/IndicadorDeEstado';
 import { tiposDeEvento, type TipoEvento } from '../EncabezadoDeEvento/EncabezadoDeEvento';
@@ -9,49 +9,41 @@ const meta = {
   title: 'Moléculas/Marcadores del mapa',
   component: MarcadorDeEquipo,
   tags: ['autodocs'],
-  args: { tipo: 'dumper', estado: 'operativo', numero: '004', vista: 'chip', tamano: 'normal', onClick: fn() },
+  args: { tipo: 'dumper', estado: 'operativo', codigo: 'DP004', notificacion: 1, onClick: fn() },
   argTypes: {
     tipo: { control: 'inline-radio', options: ['dumper', 'jumbo', 'lhd'] },
-    estado: { control: 'inline-radio', options: ['sin-posicionar', 'operativo', 'estacionado', 'fuera-de-servicio'] },
-    vista: { control: 'inline-radio', options: ['chip', 'circulo'] },
-    tamano: { control: 'inline-radio', options: ['normal', 'grande', 'muy-grande', 'extra-grande'] },
+    estado: { control: 'inline-radio', options: ['operativo', 'estacionado', 'fuera-de-servicio', 'sin-posicionar'] },
   },
-  parameters: { docs: { description: { component: 'Marcador de equipo (1178:264), Grupo de marcadores (1182:57194) y Marcador de evento (2149:315253). El estado `sin-posicionar` se muestra como Pendiente (recién soltado).' } } },
+  parameters: { docs: { description: { component: 'Marcador de equipo y Punto de notificación. Figma: frame `Marcador` (2554:52163) con `Market_equipos` (2554:385606) y `Punto de notificación` (2285:65169). El estado `sin-posicionar` es «No posicionado».' } } },
   decorators: [(Story) => <div style={{ padding: 24, background: 'var(--color-map-background)' }}><Story /></div>],
 } satisfies Meta<typeof MarcadorDeEquipo>;
 export default meta;
 type Story = StoryObj<typeof meta>;
 
 const tipos: TipoEquipo[] = ['dumper', 'jumbo', 'lhd'];
-const estados: EstadoEquipo[] = ['sin-posicionar', 'operativo', 'estacionado', 'fuera-de-servicio'];
+const estados: EstadoEquipo[] = ['fuera-de-servicio', 'estacionado', 'sin-posicionar', 'operativo'];
+const prefijo: Record<TipoEquipo, string> = { dumper: 'DP', jumbo: 'JRS', lhd: 'LHD' };
 
 export const Playground: Story = {};
 
 export const Matriz: Story = {
   name: 'Matriz · tipo × estado',
-  render: (args) => (
-    <div style={{ display: 'grid', gridTemplateColumns: 'repeat(4, max-content)', gap: 20 }}>
-      {tipos.flatMap((t) => estados.map((e) => <MarcadorDeEquipo key={t + e} {...args} tipo={t} estado={e} />))}
+  render: () => (
+    <div style={{ display: 'grid', gridTemplateColumns: 'repeat(4, 80px)', gap: 24, justifyItems: 'center' }}>
+      {tipos.flatMap((t) => estados.map((e) => (
+        <MarcadorDeEquipo key={t + e} tipo={t} estado={e} codigo={`${prefijo[t]}004`} notificacion={e === 'fuera-de-servicio' ? 'alerta' : 1} />
+      )))}
     </div>
   ),
 };
 
-export const Tamanos: Story = {
-  name: 'Tamaños',
-  render: (args) => (
-    <div style={{ display: 'flex', gap: 20, alignItems: 'center' }}>
-      {(['normal', 'grande', 'muy-grande', 'extra-grande'] as const).map((t) => <MarcadorDeEquipo key={t} {...args} tamano={t} />)}
-    </div>
-  ),
-};
-
-export const Variantes: Story = {
-  render: (args) => (
+export const PuntosDeNotificacion: Story = {
+  name: 'Punto de notificación',
+  render: () => (
     <div style={{ display: 'flex', gap: 24, alignItems: 'center' }}>
-      <MarcadorDeEquipo {...args} seleccionado />
-      <MarcadorDeEquipo {...args} cambioReciente />
-      <MarcadorDeEquipo {...args} vista="circulo" />
-      <MarcadorDeEquipo {...args} vista="circulo" estado="fuera-de-servicio" />
+      <PuntoDeNotificacion valor={1} />
+      <PuntoDeNotificacion valor="alerta" pulso={false} />
+      <PuntoDeNotificacion valor="alerta" />
     </div>
   ),
 };

@@ -50,7 +50,10 @@ export { PanelVistaGeneral, type PanelVistaGeneralProps, type ConteoEstados, typ
 export { VistaGeneralExpandida, type VistaGeneralExpandidaProps } from './components/VistaGeneral/VistaGeneralExpandida';
 export { TarjetaDeEstado, FilaDeCambio, FilaColapsable, FilaDeBarra, MatrizSectorEstado, type CambioDeEstado, type SectorResumen } from './components/VistaGeneral/piezas';
 export { BandaModoHistorico, MarcoModoHistorico, SelectorDeMomento, type AtajoMomento } from './components/ModoHistorico/ModoHistorico';
-export { Tirador, IndicadorDeLinea, AreaDeScroll, type TiradorProps, type IndicadorDeLineaProps, type AreaDeScrollProps } from './components/Mapa/atomos';
-export { MarcadorDeEquipo, GrupoDeMarcadores, MarcadorDeEvento, type MarcadorDeEquipoProps, type GrupoDeMarcadoresProps, type MarcadorDeEventoProps } from './components/Mapa/Marcadores';
-export { LugarTaller, LugarZona, type EquipoEnLugar, type LugarTallerProps, type LugarZonaProps } from './components/Mapa/Lugares';
 export { Mapa, type MapaProps, type ElementoEnMapa } from './components/Mapa/Mapa';
+export { Tirador, type TiradorProps } from './components/Tirador/Tirador';
+export { LineStatusIndicator, type LineStatusIndicatorProps } from './components/LineStatusIndicator/LineStatusIndicator';
+export { Scrollbar, type ScrollbarProps } from './components/Scrollbar/Scrollbar';
+export { MarcadorDeEquipo, PuntoDeNotificacion, GrupoDeMarcadores, MarcadorDeEvento, type MarcadorDeEquipoProps, type PuntoDeNotificacionProps, type GrupoDeMarcadoresProps, type MarcadorDeEventoProps } from './components/Mapa/Marcadores';
+export { Taller, type TallerProps, type EquipoEnTaller } from './components/Taller/Taller';
+export { ZonaDeServicio, type ZonaDeServicioProps } from './components/Taller/ZonaDeServicio';

@@ -1,57 +1,41 @@
-/* Figma · Tirador, Line Status Indicator, Scrollbar, Marker, Mapa, Lugar del mapa */
+/* Figma · Marker (233:2) y Mapa (1097:35435) */
 
-/* ── Tirador (1395:31) ── */
-.tirador { position: relative; display: inline-block; width: 24px; height: 24px; cursor: grab; }
-.tirador::before {
-  content: ''; position: absolute; top: 50%; left: 50%; width: 12px; height: 12px; box-sizing: border-box;
-  border: 2.5px solid var(--color-event-restriction); border-radius: 50%; background: var(--color-background-surface);
-  transform: translate(-50%, -50%);
-  transition: width var(--motion-duration-fast) var(--motion-easing-standard), height var(--motion-duration-fast) var(--motion-easing-standard);
+/* ── Punto de notificación (2285:65169) ── */
+.punto {
+  display: inline-grid; place-items: center; min-width: 26px; height: 26px; box-sizing: border-box; padding: 0 6px;
+  border: 2px solid var(--color-icon-inverse); border-radius: 13px; background: var(--color-background-inverse); color: var(--color-text-inverse);
+  font: var(--typography-weight-bold) var(--typography-size-xs) / 1 var(--typography-family-body);
 }
-.tirador[data-estado='hover']::before, .tirador:hover::before { width: 16px; height: 16px; }
-.tirador[data-estado='focus']::before { width: 16px; height: 16px; box-shadow: 0 0 0 2px var(--color-background-surface), 0 0 0 4px var(--color-focus-ring); }
-.tirador[data-estado='arrastrando'] { cursor: grabbing; }
-.tirador[data-estado='arrastrando']::before { width: 18px; height: 18px; box-shadow: 0 0 0 5px var(--color-event-restriction-bg); }
+.puntoAlerta { min-width: 22px; width: 22px; height: 22px; padding: 0; border: 2.5px solid var(--color-background-surface); background: var(--color-marker-danger); }
+.puntoPulso { animation: pulso 1.6s var(--motion-easing-standard) infinite; }
+@keyframes pulso {
+  0% { box-shadow: 0 0 0 0 color-mix(in srgb, var(--color-marker-danger) 55%, transparent); }
+  70% { box-shadow: 0 0 0 8px transparent; }
+  100% { box-shadow: 0 0 0 0 transparent; }
+}
+@media (prefers-reduced-motion: reduce) { .puntoPulso { animation: none; } }
 
-/* ── Line Status Indicator (235:11) ── */
-.linea { display: inline-flex; align-items: center; gap: var(--spacing-sm); font-family: var(--typography-family-body); color: var(--color-text-primary); }
-.lineaBarra { width: 24px; height: 6px; border-radius: 3px; background: var(--color-marker-success); }
-.lineaBarra[data-operativa='false'] { background: var(--color-marker-danger); }
-.lineaNombre { font: var(--typography-weight-medium) var(--typography-size-xs) / var(--typography-line-height-relaxed) var(--typography-family-body); }
-
-/* ── Scrollbar (1710:256054): 6px, pulgar neutral redondeado ── */
-.scroll { overflow: auto; scrollbar-width: thin; scrollbar-color: var(--color-icon-subtle) transparent; }
-.scroll[data-direccion='vertical'] { overflow-x: hidden; }
-.scroll[data-direccion='horizontal'] { overflow-y: hidden; }
-.scroll:focus-visible { outline: 1.5px solid var(--color-focus-ring); outline-offset: 2px; }
-.scroll::-webkit-scrollbar { width: 6px; height: 6px; }
-.scroll::-webkit-scrollbar-track { background: transparent; }
-.scroll::-webkit-scrollbar-thumb { background: var(--color-icon-subtle); border-radius: 3px; }
-
-/* ── Marcador de equipo (1178:264) ── */
+/* ── Marcador de equipo (2554:385606): círculo 56, código y punta ── */
 .marcador {
-  --_t: 14px; --_c: 32px;
-  position: relative; display: inline-flex; align-items: center; gap: 6px; padding: 4px 12px 4px 4px;
-  border: 1px solid var(--color-border-default); border-radius: 56px;
-  background: var(--color-background-surface); color: var(--color-text-primary);
-  box-shadow: 0 20px 56px -12px rgb(0 0 0 / 0.22), 0 2px 6px rgb(0 0 0 / 0.08);
-  font: var(--typography-weight-medium) var(--_t) / 22px var(--typography-family-body); white-space: nowrap; cursor: pointer;
+  --_borde: transparent; --_fondo: var(--color-map-road-secondary); --_punta: var(--color-background-surface);
+  position: relative; display: inline-flex; flex-direction: column; align-items: center; padding: 0; border: 0; background: none; cursor: pointer;
+  filter: drop-shadow(0 10px 14px rgb(0 0 0 / 0.18));
 }
-.marcador[data-tamano='grande'] { --_t: 16px; --_c: 38px; }
-.marcador[data-tamano='muy-grande'] { --_t: 18px; --_c: 40px; }
-.marcador[data-tamano='extra-grande'] { --_t: 20px; --_c: 44px; }
-.marcador:hover { background: var(--color-card-bg-hover); }
-.marcador:focus-visible { outline: 2px solid var(--color-focus-ring); outline-offset: 2px; }
-.marcador[data-estado='fuera-de-servicio'] { border: 2px solid var(--color-marker-danger); }
-.marcador[aria-pressed='true'] { box-shadow: 0 0 0 3px var(--color-background-surface), 0 0 0 5px var(--color-icon-brand); }
-.marcadorEstado { display: grid; place-items: center; width: var(--_c); height: var(--_c); border-radius: 50%; flex-shrink: 0; background: var(--color-etiquetas-bg-neutral); }
-.marcadorEstado img { width: 70%; height: auto; }
-.marcador[data-estado='operativo'] .marcadorEstado { background: var(--color-etiquetas-bg-success); }
-.marcador[data-estado='estacionado'] .marcadorEstado { background: var(--color-etiquetas-bg-warning); }
-.marcador[data-estado='fuera-de-servicio'] .marcadorEstado { background: var(--color-etiquetas-bg-danger); }
-.marcadorCirculo { padding: 2px; gap: 0; }
-.cambioReciente { position: absolute; top: -3px; right: -3px; width: 10px; height: 10px; border-radius: 50%; background: var(--color-background-inverse); border: 2px solid var(--color-background-surface); }
-.chipPlano { box-shadow: none; }
+.marcador[data-estado='operativo'] { --_fondo: var(--validaciones-valida-300); }
+.marcador[data-estado='estacionado'] { --_fondo: var(--color-icon-warning); }
+.marcador[data-estado='fuera-de-servicio'] { --_fondo: var(--validaciones-error-400); --_borde: var(--color-marker-danger); --_punta: var(--color-marker-danger); }
+.marcadorCirculo { position: relative; display: grid; place-items: center; width: 56px; height: 56px; box-sizing: border-box; padding: 4px; border: 2.6px solid var(--_borde); border-radius: 50%; background: var(--color-background-surface); }
+.marcadorEstado { display: grid; place-items: center; width: 100%; height: 100%; border-radius: 50%; background: var(--_fondo); }
+.marcadorPunto { position: absolute; top: -3px; right: -6px; }
+.marcadorCodigo {
+  position: relative; z-index: 1; margin-top: -10px; min-width: 55px; height: 20px; box-sizing: border-box; padding: 0 4px; border: 1px solid var(--color-icon-disabled); border-radius: 3px;
+  background: var(--color-background-surface); color: var(--color-text-primary); font: var(--typography-weight-medium) 11px / 18px var(--typography-family-body); text-align: center; white-space: nowrap;
+}
+.marcadorPunta { width: 14px; height: 9px; margin-top: 1px; background: var(--_punta); clip-path: polygon(0 0, 100% 0, 50% 100%); }
+.marcador:hover .marcadorCirculo { border-color: var(--color-icon-subtle); }
+.marcador[data-estado='fuera-de-servicio']:hover .marcadorCirculo { border-color: var(--color-marker-danger); }
+.marcador:focus-visible { outline: none; }
+.marcador:focus-visible .marcadorCirculo { box-shadow: 0 0 0 2px var(--color-background-surface), 0 0 0 4px var(--color-focus-ring); }
 
 /* ── Grupo de marcadores (1182:57194) ── */
 .grupo {
@@ -87,32 +71,3 @@
 .mapaCapa { position: absolute; inset: 0; pointer-events: none; }
 .mapaCapa > * { pointer-events: auto; }
 
-/* ── Lugar · Taller / Zona de servicio (2323:10) ── */
-.lugar {
-  display: flex; flex-direction: column; gap: var(--spacing-sm); box-sizing: border-box; padding: 12px 14px;
-  border: 2px dashed var(--color-map-road); border-radius: var(--radius-lg); background: var(--color-map-block);
-  color: var(--color-text-secundary); font-family: var(--typography-family-body);
-}
-.lugar:hover { background: var(--color-card-bg-hover); border-color: var(--color-icon-subtle); }
-.lugar:focus-within { outline: 2px solid var(--color-focus-ring); outline-offset: 2px; }
-.lugarEncabezado { display: flex; align-items: center; gap: var(--spacing-sm); min-height: 28px; }
-.lugarNombre { font: var(--typography-weight-medium) var(--typography-size-sm) / var(--typography-line-height-loose) var(--typography-family-body); }
-.conteo { position: relative; display: inline-grid; place-items: center; min-width: 28px; height: 28px; border-radius: 14px; background: var(--color-background-inverse); color: var(--color-text-inverse); font: var(--typography-weight-bold) var(--typography-size-2xs) / 1 var(--typography-family-body); }
-.espacio { flex: 1; }
-.accion { color: var(--color-icon-link); font: var(--typography-weight-medium) var(--typography-size-2xs) / var(--typography-line-height-snug) var(--typography-family-body); }
-.accionBoton { padding: 2px 4px; border: 0; border-radius: var(--radius-sm); background: none; color: var(--color-icon-link); font: var(--typography-weight-medium) var(--typography-size-2xs) / var(--typography-line-height-snug) var(--typography-family-body); cursor: pointer; }
-.accionBoton:hover { text-decoration: underline; }
-.accionBoton:focus-visible { outline: 1.5px solid var(--color-focus-ring); }
-.lugarEquipos { display: flex; flex-wrap: wrap; gap: var(--spacing-md); margin: 0; padding: 0; list-style: none; }
-.soltar, .soltar:hover { border-style: solid; border-color: var(--color-border-active); background: var(--color-card-bg-hover); }
-
-.zona {
-  display: flex; flex-direction: column; align-items: flex-start; gap: 2px; width: 170px; height: 56px; box-sizing: border-box; padding: 8px 10px;
-  border: 2px dashed var(--color-map-road); border-radius: var(--radius-md); background: var(--color-map-block);
-  color: var(--color-text-primary); font-family: var(--typography-family-body); text-align: left; cursor: pointer;
-}
-.zona:hover { background: var(--color-card-bg-hover); border-color: var(--color-icon-subtle); }
-.zona:focus-visible, .zonaAbierta { outline: 2px solid var(--color-focus-ring); outline-offset: 0; border-color: transparent; }
-.zonaNombre { font: var(--typography-weight-medium) var(--typography-size-xs) / var(--typography-line-height-relaxed) var(--typography-family-body); }
-.zonaDetalle { color: var(--color-text-secundary); font: var(--typography-weight-medium) var(--typography-size-2xs) / var(--typography-line-height-snug) var(--typography-family-body); }
-.zonaFS { color: var(--color-text-danger); }

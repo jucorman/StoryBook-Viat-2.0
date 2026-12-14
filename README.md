@@ -55,11 +55,12 @@ src/docs/                    ← helpers de documentación
   - ✅ Panel Vista general (320px) y Vista general expandida (pantalla completa), con Tarjeta de estado, Fila de cambio, Fila colapsable, Fila de barra y Matriz sector × estado.
   - ✅ Modo histórico: Banda, marco del mapa (borde inverso 3px) y Selector de momento.
 
-### Mapa (Tirador, Line Status Indicator, Scrollbar, Marker, Mapa, Lugar del mapa)
-- ✅ Átomos/Mapa: Tirador, Line Status Indicator (`IndicadorDeLinea`) y Scrollbar (`AreaDeScroll`, scroll nativo con la apariencia del DS).
-- ✅ Moléculas: Marcador de equipo (v2, chip/círculo, 4 tamaños), Grupo de marcadores, Marcador de evento, Lugar · Taller y Lugar · Zona de servicio.
-- ✅ Organismos/Mapa: plano del nivel de acarreo (SVG exportado de Figma) con elementos ubicados en coordenadas del plano.
-- Decisiones: el *Vehicle Marker* v1 (233:33) no se implementó porque lo reemplaza el Marcador de equipo v2. El fondo del círculo de estado usa los tokens `etiquetas/bg-*`. El plano es el de referencia del diseño; el real vendrá del GIS de la mina. El Riel de zanjas conserva su propio tirador con la misma apariencia. «Zonas de servicio · Grupo» (lista desplegable y ficha de equipo) queda para cuando se defina Popover · Equipo.
+### Átomos del mapa, Marcadores y Taller
+- ✅ Átomos propios: Tirador, Line Status Indicator y Scrollbar (cada uno en su carpeta y su página de Storybook).
+- ✅ Moléculas/Marcadores del mapa: Marcador de equipo según `Market_equipos` (2554:385606): círculo 56px, código y punta; Punto de notificación (2285:65169), Grupo de marcadores y Marcador de evento.
+- ✅ Moléculas/Taller: `Taller` (2756:539471) cerrado, «Cuando entra el marker» y abierto (equipos agrupados por estado, arrastrables), más Zona de servicio (2329:1566).
+- ✅ Organismos/Mapa: plano del nivel de acarreo (SVG de referencia) con elementos en coordenadas del plano.
+- Por validar: Taller · Opciones B/C (chips o lista agrupada) siguen en exploración en Figma; se implementó la variante del componente. «Zonas de servicio · Grupo» espera a Popover · Equipo.
 
 ### Decisiones · Vista general y Modo histórico
 - La vista expandida de Figma también trae «Por tipo de equipo» y «Disponibilidad del turno» (gráfico hora a hora), pero quedan fuera del frame visible; no se implementaron.

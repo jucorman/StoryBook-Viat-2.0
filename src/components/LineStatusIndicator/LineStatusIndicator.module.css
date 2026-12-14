@@ -1,0 +1,5 @@
+/* Figma · Line Status Indicator (235:11) */
+.linea { display: inline-flex; align-items: center; gap: var(--spacing-sm); font-family: var(--typography-family-body); color: var(--color-text-primary); }
+.barra { width: 24px; height: 6px; border-radius: 3px; background: var(--color-marker-success); }
+.barra[data-operativa='false'] { background: var(--color-marker-danger); }
+.nombre { font: var(--typography-weight-medium) var(--typography-size-xs) / var(--typography-line-height-relaxed) var(--typography-family-body); }
